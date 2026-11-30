@@ -31,8 +31,6 @@ document.addEventListener('DOMContentLoaded', () => { // Evita acceder a element
     const conteoCarrito = formularioVenta.querySelector('[data-conteo-carrito]'); // Actualiza el rótulo del panel.
     // Localiza la celda visual de subtotal.
     const textoSubtotal = formularioVenta.querySelector('[data-subtotal-venta]'); // Presenta el subtotal calculado.
-    // Localiza la celda visual del impuesto.
-    const textoIva = formularioVenta.querySelector('[data-iva-venta]'); // Presenta el IVA del 16 por ciento.
     // Localiza la celda visual del total final.
     const textoTotal = formularioVenta.querySelector('[data-total-venta]'); // Presenta el importe final de la nota.
     // Localiza el contenedor de campos ocultos que el controlador recibe por POST.
@@ -367,16 +365,14 @@ document.addEventListener('DOMContentLoaded', () => { // Evita acceder a element
 
         // Redondea el subtotal final acumulado.
         subtotal = Math.round((subtotal + Number.EPSILON) * 100) / 100; // Evita residuos de coma flotante.
-        // Calcula el IVA del dieciséis por ciento.
-        const iva = Math.round((subtotal * 0.16 + Number.EPSILON) * 100) / 100; // Reproduce el resumen mostrado al usuario.
+
         // Calcula el total que se enviará a la transacción.
-        const total = Math.round((subtotal + iva + Number.EPSILON) * 100) / 100; // Suma subtotal e impuesto.
+        const total = subtotal; // Mantiene el total igual a la suma de las lineas.
+
         // Actualiza el rótulo del número de productos agregados.
         conteoCarrito.textContent = `${carrito.length} ${carrito.length === 1 ? 'producto' : 'productos'}`; // Presenta la cantidad de líneas del carrito.
         // Actualiza el resumen monetario del subtotal.
         textoSubtotal.textContent = formatoMoneda.format(subtotal); // Mantiene el subtotal visible.
-        // Actualiza el resumen monetario del impuesto.
-        textoIva.textContent = formatoMoneda.format(iva); // Mantiene el impuesto visible.
         // Actualiza el resumen del total final.
         textoTotal.textContent = formatoMoneda.format(total); // Mantiene el total visible.
         // Mantiene el botón disponible para que los campos vacíos puedan mostrar sus errores.

@@ -1,0 +1,2 @@
+# Bloquea el acceso HTTP directo para que el controlador valide el token HMAC antes de servir cada PDF.
+Require all denied

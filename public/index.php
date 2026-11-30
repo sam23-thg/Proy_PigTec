@@ -2,20 +2,21 @@
 // Activa la comprobación estricta de tipos para el punto de entrada público.
 declare(strict_types=1); // Evita conversiones inesperadas en las rutas y datos de sesión.
 
-// Define las opciones de la cookie antes de iniciar la sesión para limitar su exposición.
-session_set_cookie_params([ // Agrupa las opciones de seguridad de la cookie de sesión.
-    'lifetime' => 0, // Mantiene la cookie solo durante la sesión actual del navegador.
+// Configura la duración máxima de los datos de sesión en el servidor a doce horas.
+ini_set('session.gc_maxlifetime', '43200'); // Conserva los datos de sesión hasta 43,200 segundos sin actividad.
+// Define los atributos de la cookie antes de iniciar la sesión.
+session_set_cookie_params([ // Agrupa las opciones de seguridad y duración de la cookie.
+    'lifetime' => 43200, // Mantiene la cookie del navegador durante doce horas.
     'path' => '/', // Permite que el sistema reciba la cookie en todas sus rutas.
     'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off', // Envía la cookie únicamente por HTTPS cuando el sitio usa TLS.
     'httponly' => true, // Impide que JavaScript del navegador lea la cookie de sesión.
     'samesite' => 'Lax', // Reduce el envío de la cookie en solicitudes externas no confiables.
 ]); // Finaliza la configuración de la cookie de sesión.
 
-// Inicia la sesión solo cuando PHP todavía no haya iniciado una sesión activa.
-if (session_status() !== PHP_SESSION_ACTIVE) { // Evita avisos por inicializar la sesión más de una vez.
+// Inicia la sesión únicamente si PHP todavía no ha creado una sesión.
+if (session_status() === PHP_SESSION_NONE) { // Evita reiniciar una sesión y conserva la configuración central.
     session_start(); // Habilita el almacenamiento de la autenticación entre solicitudes.
 } // Finaliza la inicialización condicional de la sesión.
-
 // Obtiene el controlador solicitado para reconocer enlaces administrativos legibles.
 $controladorSolicitado = isset($_GET['c']) ? (string) $_GET['c'] : ''; // Usa un valor vacío cuando la URL no incluye controlador.
 // Obtiene la acción solicitada dentro del controlador indicado.
@@ -28,6 +29,9 @@ $rutasPorControlador = [ // Evita despachar clases o métodos arbitrarios desde 
     'inventario' => ['catalogo' => 'inventario-catalogo'], // Registra la consulta de disponibilidad para el módulo de ventas.
     'venta' => ['nueva' => 'ventas-nueva', 'nueva-cliente' => 'ventas-nueva-cliente', 'disponibilidad' => 'ventas-disponibilidad'], // Separa venta local, venta por cliente y consulta periódica de stock.
     'pedido' => ['pendientes' => 'pedidos-pendientes', 'realizar' => 'pedidos-realizar'], // Registra la consulta y el cambio de estado de pedidos.
+    'distribucion' => ['asignar' => 'distribucion-asignar', 'estado' => 'distribucion-estado'], // Registra la asignación y el tablero del módulo de distribución.
+    'repartidor' => ['pedidos' => 'repartidor-pedidos', 'detalle' => 'repartidor-detalle', 'evidencia' => 'repartidor-evidencia', 'cambiarEstado' => 'repartidor-cambiar-estado'], // Registra listado, contacto y evidencia para reparto.
+    'factura' => ['factura' => 'factura-vista', 'mostrador' => 'factura-mostrador', 'actualizar-telefono' => 'factura-telefono', 'descargar' => 'factura-descarga'], // Registra la emisión protegida, actualización AJAX y descarga firmada.
     'auth' => ['logout' => 'cerrar-sesion'], // Convierte el enlace de salida en una acción interna permitida.
 ]; // Finaliza el mapa permitido de alias MVC.
 // Resuelve los alias c=...&a=... o usa la ruta accion existente como alternativa.
@@ -36,6 +40,8 @@ $accion = isset($rutasPorControlador[$controladorSolicitado][$accionSolicitada])
 $usuarioSesion = $_SESSION['user'] ?? null; // Centraliza la identidad de la sesión definida por AuthController.
 // Obtiene la bandera de cambio obligatorio de contraseña desde el estado de sesión.
 $requiereCambioTemporal = (bool) ($_SESSION['requiereCambioTemporal'] ?? false); // Evita depender de parámetros controlables por la URL.
+// Reconoce únicamente la combinación pública exacta de controlador y acción para permitir la descarga sin sesión.
+$esDescargaPublicaFactura = $controladorSolicitado === 'factura' && $accionSolicitada === 'descargar';
 
 // Atiende el cierre de sesión antes de cualquier redirección obligatoria de contraseña temporal.
 if ($accion === 'cerrar-sesion') { // Permite que cualquier cuenta finalice una sesión activa.
@@ -73,7 +79,7 @@ $rutasPorRol = [ // Usa destinos fijos para evitar redirecciones externas contro
 ]; // Finaliza el mapeo de rutas permitidas por rol.
 
 // Obliga a cualquier cuenta temporal a permanecer en el flujo de cambio de contraseña.
-if (is_array($usuarioSesion) && $requiereCambioTemporal && $accion !== 'cambiar-temporal') { // Intercepta rutas normales durante el cambio obligatorio.
+if (is_array($usuarioSesion) && $requiereCambioTemporal && $accion !== 'cambiar-temporal' && !$esDescargaPublicaFactura) { // Intercepta rutas normales durante el cambio obligatorio.
     header('Location: ?accion=cambiar-temporal', true, 303); // Redirige internamente a la pantalla obligatoria.
     exit; // Detiene el enrutamiento para impedir el acceso a otras vistas.
 } // Finaliza el control global de contraseñas temporales.
@@ -251,6 +257,80 @@ try { // Permite presentar errores controlados si falla el SGBD o la configuraci
             $controladorPedido->realizar(); // Procesa únicamente el pedido enviado mediante POST.
             break; // Finaliza el despacho del cambio de estado.
 
+        case 'distribucion-asignar': // Atiende la selección de pedidos listos y su asignación a un repartidor.
+            require_once dirname(__DIR__) . '/app/models/Distribucion.php'; // Carga las consultas y transacciones del módulo.
+            require_once dirname(__DIR__) . '/app/controllers/DistribucionController.php'; // Carga las acciones protegidas por rol.
+            $controladorDistribucion = new DistribucionController(new Distribucion($conexion)); // Inyecta la conexión PDO de la solicitud.
+            $controladorDistribucion->asignar(); // Presenta los pedidos disponibles o procesa la asignación POST.
+            break; // Finaliza la ruta de asignación.
+
+        case 'distribucion-estado': // Atiende el tablero de seguimiento con filtros por fecha y repartidor.
+            require_once dirname(__DIR__) . '/app/models/Distribucion.php'; // Carga el modelo que consulta los registros de entrega.
+            require_once dirname(__DIR__) . '/app/controllers/DistribucionController.php'; // Carga la autorización exclusiva del módulo.
+            $controladorDistribucion = new DistribucionController(new Distribucion($conexion)); // Comparte la conexión PDO existente.
+            $controladorDistribucion->estado(); // Consulta y presenta las cuatro columnas del tablero.
+            break; // Finaliza la ruta del tablero de estados.
+
+        case 'repartidor-pedidos': // Atiende el listado propio de entregas pendientes del repartidor.
+            require_once dirname(__DIR__) . '/app/models/Distribucion.php'; // Reutiliza el modelo de pedidos asignados.
+            require_once dirname(__DIR__) . '/app/controllers/RepartidorController.php'; // Carga las acciones protegidas del repartidor.
+            $controladorRepartidor = new RepartidorController(new Distribucion($conexion)); // Inyecta la conexión PDO compartida.
+            $controladorRepartidor->pedidos(); // Filtra por el ID de sesión o permite supervisión administrativa.
+            break; // Finaliza el listado de pedidos.
+
+        case 'repartidor-detalle': // Atiende los datos de contacto de un pedido asignado.
+            require_once dirname(__DIR__) . '/app/models/Distribucion.php'; // Carga el modelo con consultas de detalle.
+            require_once dirname(__DIR__) . '/app/controllers/RepartidorController.php'; // Carga la autorización y validación de propiedad.
+            $controladorRepartidor = new RepartidorController(new Distribucion($conexion)); // Reutiliza la conexión PDO de esta solicitud.
+            $controladorRepartidor->detalle(); // Presenta solo el pedido dentro del alcance de sesión.
+            break; // Finaliza el detalle de cliente.
+
+        case 'repartidor-cambiar-estado':
+            // Carga el modelo que actualiza estados de entrega.
+            require_once dirname(__DIR__) . '/app/models/Distribucion.php';
+            // Carga la accion protegida del repartidor.
+            require_once dirname(__DIR__) . '/app/controllers/RepartidorController.php';
+            // Comparte la conexion PDO existente.
+            $controladorRepartidor = new RepartidorController(new Distribucion($conexion));
+            // Procesa la solicitud POST de cambio de estado.
+            $controladorRepartidor->cambiarEstado();
+            // Finaliza el despacho de la nueva accion.
+            break;
+
+        case 'repartidor-evidencia': // Atiende la captura protegida de evidencia de entrega.
+            require_once dirname(__DIR__) . '/app/models/Distribucion.php'; // Carga la persistencia de estado y evidencia.
+            require_once dirname(__DIR__) . '/app/controllers/RepartidorController.php'; // Carga la validación del archivo y el rol.
+            $controladorRepartidor = new RepartidorController(new Distribucion($conexion)); // Comparte el modelo y conexión existentes.
+            $controladorRepartidor->evidencia(); // Muestra el formulario o procesa la evidencia enviada.
+            break; // Finaliza el registro de evidencia.
+
+        case 'factura-vista': // Atiende la emisión protegida para ventas y administración.
+            require_once dirname(__DIR__) . '/app/models/Factura.php'; // Carga el modelo de lectura y PDF nativo.
+            require_once dirname(__DIR__) . '/app/controllers/FacturaController.php'; // Carga el control de roles y las acciones de factura.
+            $controladorFactura = new FacturaController(new Factura($conexion)); // Comparte la conexión PDO de esta solicitud.
+            $controladorFactura->factura(); // Consulta la venta o genera el comprobante solicitado.
+            break; // Finaliza el despacho de la pantalla de emisión.
+
+        case 'factura-mostrador': // Atiende la factura de venta de mostrador con telefono temporal.
+            require_once dirname(__DIR__) . '/app/models/Factura.php'; // Carga las consultas y la generacion nativa del PDF.
+            require_once dirname(__DIR__) . '/app/controllers/FacturaController.php'; // Carga las acciones protegidas de factura.
+            $controladorFactura = new FacturaController(new Factura($conexion)); // Comparte la conexion PDO de esta solicitud.
+            $controladorFactura->mostrador(); // Procesa la vista sin guardar el telefono temporal.
+            break; // Finaliza el despacho de mostrador.
+
+        case 'factura-telefono': // Atiende la actualización AJAX del teléfono de cliente.
+            require_once dirname(__DIR__) . '/app/models/Factura.php'; // Carga el acceso parametrizado a cliente y venta.
+            require_once dirname(__DIR__) . '/app/controllers/FacturaController.php'; // Carga la validación de rol, CSRF y teléfono.
+            $controladorFactura = new FacturaController(new Factura($conexion)); // Inyecta la conexión PDO existente.
+            $controladorFactura->actualizarTelefono(); // Procesa el POST autorizado y devuelve JSON.
+            break; // Finaliza la respuesta de actualización telefónica.
+
+        case 'factura-descarga': // Atiende la ruta pública de resumen y descarga con HMAC.
+            require_once dirname(__DIR__) . '/app/models/Factura.php'; // Carga el modelo que valida la firma y el archivo.
+            require_once dirname(__DIR__) . '/app/controllers/FacturaController.php'; // Carga la acción que no exige sesión.
+            $controladorFactura = new FacturaController(new Factura($conexion)); // Crea el modelo sin aplicar autenticación global.
+            $controladorFactura->descargar(); // Comprueba el token antes de revelar o transmitir información.
+            break; // Finaliza el despacho de descarga pública.
         default: // Rechaza cualquier acción no incluida en esta sección del proyecto.
             http_response_code(404); // Informa que la ruta solicitada no está implementada.
             $controladorAuth->mostrarLogin('La ruta solicitada no está disponible.', 'danger'); // Presenta un mensaje controlado en la vista de acceso.
@@ -261,7 +341,12 @@ try { // Permite presentar errores controlados si falla el SGBD o la configuraci
     http_response_code(503); // Comunica que el servicio no puede atender la solicitud actualmente.
     $mensaje = 'No fue posible conectar con el sistema. Inténtalo nuevamente más tarde.'; // Prepara una alerta sin detalles internos.
     $tipoAlerta = 'danger'; // Solicita a la vista representar el error con el estilo de Bootstrap.
-    if ($requiereCambioTemporal && is_array($usuarioSesion)) { // Conserva la pantalla obligatoria si la sesión ya necesita renovarse.
+    if ($esDescargaPublicaFactura) { // Conserva la respuesta pública sin redirigir al inicio de sesión ante un fallo del servicio.
+        $facturaDisponible = false; // Evita mostrar información cuando la consulta no estuvo disponible.
+        $venta = null; // No filtra datos del cliente en la respuesta de error.
+        $urlPdf = ''; // No crea un enlace de descarga inválido.
+        require dirname(__DIR__) . '/app/views/factura/descargar.php'; // Presenta el mensaje público uniforme.
+    } elseif ($requiereCambioTemporal && is_array($usuarioSesion)) { // Conserva la pantalla obligatoria si la sesión ya necesita renovarse.
         require dirname(__DIR__) . '/app/views/auth/cambiar_temporal.php'; // Presenta el error en el flujo temporal autenticado.
     } else { // Usa el acceso como pantalla segura para los demás casos de error.
         require dirname(__DIR__) . '/app/views/auth/login.php'; // Muestra el error del servicio sin revelar información de conexión.

@@ -54,7 +54,7 @@ $tiposCorteCatalogo = array_values($tiposCorteCatalogo); // Mantiene el orden en
     <!-- Reutiliza la estructura de navegación del módulo de empleados. -->
     <link href="assets/css/empleados.css" rel="stylesheet">
     <!-- Reutiliza la paleta cálida común de la aplicación. -->
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Carga el filtro en tiempo real desde un archivo JavaScript externo. -->
     <script src="assets/js/catalogo-ventas.js?v=3" defer></script>
     <!-- Carga el comportamiento compartido de las categorías desplegables. -->
@@ -207,8 +207,8 @@ $tiposCorteCatalogo = array_values($tiposCorteCatalogo); // Mantiene el orden en
                     </div>
                     <!-- Informa cuando no existen productos activos con inventario relacionado. -->
                     <?php if ($catalogoVista === []): ?>
-                        <!-- Explica que el catálogo no tiene filas disponibles para consultar. -->
-                        <div class="alert alert-light border mb-0" role="status">No hay productos activos con existencias registradas.</div>
+                        <!-- Comunica de forma neutral que no hay productos disponibles en el catálogo. -->
+                        <div class="estado-vacio mb-0" role="status">No hay productos activos con existencias registradas.</div>
                     <!-- Presenta la tabla cuando existen productos en el catálogo. -->
                     <?php else: ?>
                         <!-- Permite desplazar la tabla horizontalmente en pantallas pequeñas. -->
@@ -275,7 +275,7 @@ $tiposCorteCatalogo = array_values($tiposCorteCatalogo); // Mantiene el orden en
                         <!-- Cierra el contenedor responsivo. -->
                         </div>
                         <!-- Informa cuando el término escrito no coincide con ninguna fila. -->
-                        <p class="alert alert-danger mt-3 mb-0" data-mensaje-sin-resultados role="status" aria-live="polite" hidden>No se encontró ningún producto con ese nombre o tipo de corte.</p>
+                        <p class="estado-vacio mt-3 mb-0" data-mensaje-sin-resultados role="status" aria-live="polite" hidden>No se encontró ningún producto con ese nombre o tipo de corte.</p>
                     <!-- Finaliza la selección entre catálogo vacío y tabla de productos. -->
                     <?php endif; ?>
                 <!-- Cierra el cuerpo de la tarjeta. -->

@@ -34,7 +34,7 @@ $etiquetasRoles = [ // Mantiene los nombres técnicos separados de los nombres v
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <!-- Carga los ajustes de color y geometría que complementan las utilidades de Bootstrap. -->
     <link href="assets/css/empleados.css" rel="stylesheet">
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Carga desde un archivo externo la búsqueda interactiva de filas de la tabla. -->
     <script src="assets/js/empleados.js" defer></script>
     <script src="assets/js/navegacion.js?v=menu-persistente-2" defer></script>
@@ -44,8 +44,9 @@ $etiquetasRoles = [ // Mantiene los nombres técnicos separados de los nombres v
 <body class="pagina-empleados">
     <!-- Organiza la navegación lateral y el contenido principal en una composición Bootstrap. -->
     <div class="contenedor-empleados d-flex min-vh-100">
+        <?php require dirname(__DIR__) . '/partials/barra_superior_movil.php'; ?>
         <!-- Presenta la navegación administrativa con el ancho visual del panel Figma. -->
-        <aside class="barra-empleados d-flex flex-column p-3" aria-label="Navegación administrativa">
+        <aside class="barra-empleados d-flex flex-column" id="barraLateralModulo" aria-label="Navegación administrativa">
             <!-- Agrupa el distintivo y el nombre de la tocinería en la cabecera lateral. -->
             <a class="marca-empleados d-flex align-items-center gap-3 text-decoration-none" href="index.php?c=empleado&amp;a=lista" aria-label="El Güero, lista de usuarios">
                 <!-- Usa el logotipo oficial en el encabezado uniforme del menú. -->

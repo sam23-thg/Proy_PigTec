@@ -49,7 +49,7 @@ $mensajeRegistro = isset($mensaje) ? (string) $mensaje : ''; // Permite renderiz
     <link href="assets/css/empleados.css" rel="stylesheet">
     <!-- Carga los ajustes visuales específicos del formulario sin estilos en línea. -->
     <link href="assets/css/registro-empleados.css" rel="stylesheet">
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Carga la validación y selección de permisos desde un archivo JavaScript externo. -->
     <script src="assets/js/registro-empleados.js" defer></script>
     <script src="assets/js/navegacion.js?v=menu-persistente-2" defer></script>
@@ -59,8 +59,9 @@ $mensajeRegistro = isset($mensaje) ? (string) $mensaje : ''; // Permite renderiz
 <body class="pagina-empleados">
     <!-- Distribuye el menú administrativo lateral y el contenido de registro. -->
     <div class="contenedor-empleados d-flex min-vh-100">
+        <?php require dirname(__DIR__) . '/partials/barra_superior_movil.php'; ?>
         <!-- Reutiliza el menú lateral del módulo de usuarios mostrado en la referencia visual. -->
-        <aside class="barra-empleados d-flex flex-column p-3" aria-label="Navegación administrativa">
+        <aside class="barra-empleados d-flex flex-column" id="barraLateralModulo" aria-label="Navegación administrativa">
             <!-- Agrupa el distintivo y nombre de marca en la zona superior del menú. -->
             <a class="marca-empleados d-flex align-items-center gap-3 text-decoration-none" href="index.php?c=empleado&amp;a=lista" aria-label="El Güero, lista de usuarios">
                 <!-- Usa el logotipo oficial en el encabezado uniforme del menú. -->

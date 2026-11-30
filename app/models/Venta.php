@@ -96,10 +96,12 @@ class Venta // Mantiene el trabajo transaccional separado del controlador HTTP.
 
             // Redondea el subtotal de los productos a dos decimales.
             $subtotalVenta = round($subtotalVenta, 2); // Conserva la precisión de la columna DECIMAL monetaria.
-            // Calcula el impuesto del 16 por ciento mostrado por la interfaz de venta.
-            $ivaVenta = round($subtotalVenta * 0.16, 2); // Calcula el IVA a partir del subtotal autoritativo.
-            // Calcula el total de la nota sumando subtotal e impuesto.
-            $totalVenta = round($subtotalVenta + $ivaVenta, 2); // Guarda en venta el importe final cobrado.
+            // Mantiene el IVA en cero para no aumentar el importe de la venta.
+            $ivaVenta = 0.0; // Evita agregar IVA al importe de la venta.
+
+            // Usa como total la suma de los renglones del ticket.
+            $totalVenta = $subtotalVenta; // Guarda como total la suma de los renglones del ticket.
+
 
             // Ejecuta la consulta preparada para obtener el siguiente folio de nota.
             $consultaFolio->execute(); // Lee el mayor folio existente sin interpolar datos externos.
@@ -114,7 +116,8 @@ class Venta // Mantiene el trabajo transaccional separado del controlador HTTP.
                 ':id_cliente' => $idCliente, // Vincula la venta con su cliente.
                 ':id_empleado_ven' => $idEmpleado, // Registra al vendedor de la sesión autenticada.
                 ':metodo_pago' => $metodoPago, // Guarda el método de pago admitido.
-                ':total_venta' => $totalVenta, // Guarda el subtotal más el IVA calculados en servidor.
+                ':total_venta' => $totalVenta, // Guarda el importe de los productos sin aumento de IVA.
+
                 ':estado_venta' => 'COMPLETADA', // Marca como completada la venta que se procesa en esta pantalla.
             ]); // Finaliza la inserción parametrizada del encabezado.
 
@@ -170,8 +173,8 @@ class Venta // Mantiene el trabajo transaccional separado del controlador HTTP.
 
             // Confirma la venta, sus tickets y el pedido si todas las inserciones terminaron correctamente.
             $this->db->commit(); // Hace permanentes juntos todos los registros de la operación.
-            // Devuelve los importes calculados para el mensaje de confirmación.
-            return ['exito' => true, 'folio_nota' => $folioNota, 'subtotal' => $subtotalVenta, 'iva' => $ivaVenta, 'total_venta' => $totalVenta]; // Informa el resultado sin incluir datos no necesarios.
+            // Devuelve los importes calculados y el identificador de la venta para la redirección a factura.
+            return ['exito' => true, 'id_venta' => $idVenta, 'folio_nota' => $folioNota, 'subtotal' => $subtotalVenta, 'iva' => $ivaVenta, 'total_venta' => $totalVenta]; // Incluye id_venta para que el controlador redirija directamente a facturación.
         } catch (PDOException $excepcion) { // Captura errores PDO, incluido SIGNAL SQLSTATE 45000 del trigger.
             // Revierte encabezado y detalles si la conexión mantiene una transacción abierta.
             if ($this->db->inTransaction()) { // Protege frente a errores ocurridos al iniciar o cerrar la transacción.

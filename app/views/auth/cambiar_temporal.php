@@ -22,7 +22,7 @@ $tipoAlertaVista = isset($tipoAlerta) && $tipoAlerta === 'success' ? 'success' :
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <!-- Comparte la paleta y distribución de la pantalla de autenticación. -->
     <link href="assets/css/auth.css" rel="stylesheet">
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Carga el comportamiento de validación y mostrar contraseña sin JavaScript en línea. -->
     <script src="assets/js/auth.js" defer></script>
 <!-- Cierra los metadatos y recursos de la página. -->

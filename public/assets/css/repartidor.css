@@ -1,0 +1,704 @@
+/* ============================================================
+   REPARTIDOR — Diseño móvil-first
+   Paleta del sistema: vino #6d1431 · rosa #be185d · crema #FAF7F2
+   ============================================================ */
+
+/* ---- Base de página ---------------------------------------- */
+.repartidor-pagina {
+    min-height: 100vh;
+    background: #fcf7f8;
+    background-image: linear-gradient(rgba(252, 247, 248, 0.92), rgba(252, 247, 248, 0.92)), url("../fondo_principal.png");
+    background-position: center;
+    background-size: cover;
+    color: #2d2d2d;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---- Contenedor central (solo aplica cuando NO hay sidebar) ---- */
+.repartidor-pagina .repartidor-contenedor {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin-inline: auto;
+    background: #ffffff;
+    box-shadow: 0 0 60px rgba(109, 20, 49, 0.10);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---- Cabecera sticky -------------------------------------- */
+.repartidor-cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 14px 16px 10px;
+    background: linear-gradient(135deg, #6d1431 0%, #8b193b 100%);
+    box-shadow: 0 4px 16px rgba(109, 20, 49, 0.18);
+}
+
+/* Texto de la cabecera siempre blanco */
+.repartidor-cabecera,
+.repartidor-cabecera a,
+.repartidor-cabecera span,
+.repartidor-cabecera p {
+    color: #ffffff !important;
+}
+
+/* Logo en cabecera */
+.repartidor-cabecera img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px;
+}
+
+/* Nombre y subtítulo */
+.repartidor-cabecera .fw-bold {
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+}
+
+.repartidor-cabecera .small {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.72) !important;
+    margin-top: 1px;
+}
+
+/* Botón Salir en cabecera */
+.repartidor-cerrar-sesion {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 160ms ease;
+}
+
+.repartidor-cerrar-sesion:hover,
+.repartidor-cerrar-sesion:focus-visible {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff !important;
+    outline: none;
+}
+
+/* Línea de usuario / rol debajo de la marca */
+.repartidor-cabecera .repartidor-usuario-rol {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.60) !important;
+    margin: 6px 0 0;
+}
+
+/* ---- Main -------------------------------------------------- */
+.repartidor-main {
+    flex: 1;
+    padding: 20px 16px 32px;
+}
+
+/* ---- Encabezado de sección --------------------------------- */
+.repartidor-encabezado {
+    margin-bottom: 20px;
+}
+
+.repartidor-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #9d174d;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+}
+
+.repartidor-encabezado h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #172033;
+    margin: 0 0 4px;
+    line-height: 1.2;
+}
+
+.repartidor-encabezado .repartidor-subtitulo {
+    font-size: 0.85rem;
+    color: #667085;
+    margin: 0;
+}
+
+/* ---- Volver link (dentro de módulo, fondo claro) ----------- */
+.contenido-empleados .repartidor-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #6d1431;
+    text-decoration: none;
+    padding: 6px 12px 6px 8px;
+    border: 1px solid rgba(109, 20, 49, 0.18);
+    border-radius: 999px;
+    background: rgba(109, 20, 49, 0.04);
+    transition: background 150ms ease;
+}
+
+.contenido-empleados .repartidor-volver:hover,
+.contenido-empleados .repartidor-volver:focus-visible {
+    background: rgba(109, 20, 49, 0.09);
+    color: #6d1431;
+    outline: none;
+}
+
+/* ---- Tarjeta de pedido (lista) ----------------------------- */
+.repartidor-tarjeta {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(109, 20, 49, 0.10);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(109, 20, 49, 0.07);
+    overflow: hidden;
+    margin-bottom: 14px;
+    transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.row .repartidor-tarjeta {
+    margin-bottom: 0;
+}
+
+.repartidor-tarjeta:active {
+    transform: scale(0.99);
+    box-shadow: 0 2px 10px rgba(109, 20, 49, 0.10);
+}
+
+/* Franja de color en tope de cada tarjeta según estado */
+.repartidor-tarjeta-franja {
+    flex-shrink: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #6d1431, #be185d);
+}
+
+.repartidor-tarjeta-franja.en-camino {
+    background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+
+.repartidor-tarjeta-cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 16px 16px 14px;
+}
+
+/* Encabezado de tarjeta: folio + badge */
+.repartidor-tarjeta-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.repartidor-tarjeta-titulo h2 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #172033;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Badge de estado rediseñado */
+.repartidor-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.repartidor-badge.asignado {
+    background: rgba(109, 20, 49, 0.09);
+    color: #6d1431;
+}
+
+.repartidor-badge.en-camino {
+    background: rgba(217, 119, 6, 0.12);
+    color: #92400e;
+}
+
+.repartidor-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+/* Fila de dato en tarjeta */
+.repartidor-dato {
+    display: flex;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #344054;
+    margin-bottom: 7px;
+    line-height: 1.4;
+}
+
+.repartidor-dato-etiqueta {
+    flex-shrink: 0;
+    color: #98a2b3;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-top: 1px;
+    min-width: 56px;
+}
+
+/* Total destacado */
+.repartidor-total {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 10px 0 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(109, 20, 49, 0.05);
+}
+
+.repartidor-total-etiqueta {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #98a2b3;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.repartidor-total-monto {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #172033;
+}
+
+.repartidor-total-moneda {
+    font-size: 0.75rem;
+    color: #667085;
+    font-weight: 600;
+}
+
+/* ---- Botones principales ----------------------------------- */
+.contenido-empleados .btn-repartidor-primario,
+.repartidor-pagina .btn-repartidor-primario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6d1431 0%, #9d174d 100%);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(109, 20, 49, 0.25);
+    transition: box-shadow 160ms ease, transform 120ms ease;
+}
+
+.contenido-empleados .btn-repartidor-primario:hover,
+.contenido-empleados .btn-repartidor-primario:focus-visible,
+.repartidor-pagina .btn-repartidor-primario:hover,
+.repartidor-pagina .btn-repartidor-primario:focus-visible {
+    box-shadow: 0 8px 24px rgba(109, 20, 49, 0.35);
+    color: #fff;
+    outline: none;
+}
+
+.contenido-empleados .btn-repartidor-primario:active,
+.repartidor-pagina .btn-repartidor-primario:active {
+    transform: scale(0.98);
+}
+
+/* Botón verde (evidencia / confirmar) */
+.contenido-empleados .btn-repartidor-verde,
+.repartidor-pagina .btn-repartidor-verde {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #198754 0%, #1aab69 100%);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(25, 135, 84, 0.25);
+    transition: box-shadow 160ms ease, transform 120ms ease;
+}
+
+.contenido-empleados .btn-repartidor-verde:hover,
+.contenido-empleados .btn-repartidor-verde:focus-visible,
+.repartidor-pagina .btn-repartidor-verde:hover,
+.repartidor-pagina .btn-repartidor-verde:focus-visible {
+    box-shadow: 0 8px 24px rgba(25, 135, 84, 0.35);
+    color: #fff;
+    outline: none;
+}
+
+.contenido-empleados .btn-repartidor-verde:active,
+.repartidor-pagina .btn-repartidor-verde:active {
+    transform: scale(0.98);
+}
+
+/* Botón contorno (llamada, mapa) */
+.contenido-empleados .btn-repartidor-contorno,
+.repartidor-pagina .btn-repartidor-contorno {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    border: 2px solid rgba(109, 20, 49, 0.30);
+    border-radius: 12px;
+    background: transparent;
+    color: #6d1431;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+
+.contenido-empleados .btn-repartidor-contorno:hover,
+.contenido-empleados .btn-repartidor-contorno:focus-visible,
+.repartidor-pagina .btn-repartidor-contorno:hover,
+.repartidor-pagina .btn-repartidor-contorno:focus-visible {
+    background: rgba(109, 20, 49, 0.06);
+    border-color: rgba(109, 20, 49, 0.55);
+    color: #6d1431;
+    outline: none;
+}
+
+/* ---- Tarjeta de detalle (sección interior) ----------------- */
+.repartidor-seccion {
+    border: 1px solid rgba(109, 20, 49, 0.10);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(109, 20, 49, 0.06);
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.repartidor-seccion-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid rgba(109, 20, 49, 0.08);
+    background: linear-gradient(135deg, rgba(109, 20, 49, 0.04) 0%, rgba(190, 24, 93, 0.03) 100%);
+}
+
+.repartidor-seccion-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(109, 20, 49, 0.09);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.repartidor-seccion-cabecera h2 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #172033;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.repartidor-seccion-cuerpo {
+    padding: 14px 16px 16px;
+}
+
+/* Fila de dato en sección de detalle */
+.repartidor-fila-dato {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(109, 20, 49, 0.06);
+}
+
+.repartidor-fila-dato:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.repartidor-fila-etiqueta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #98a2b3;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.repartidor-fila-valor {
+    font-size: 0.92rem;
+    color: #172033;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Teléfono grande antes del botón llamar */
+.repartidor-telefono {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    margin: 0 0 12px;
+    border-radius: 12px;
+    background: rgba(109, 20, 49, 0.05);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #172033;
+    letter-spacing: 0.03em;
+}
+
+.repartidor-telefono-icono {
+    font-size: 1.1rem;
+}
+
+/* ---- Área de foto (evidencia) ------------------------------ */
+.repartidor-area-foto {
+    border: 2px dashed rgba(109, 20, 49, 0.25);
+    border-radius: 14px;
+    background: rgba(109, 20, 49, 0.03);
+    padding: 20px 16px;
+    text-align: center;
+    margin-bottom: 14px;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.repartidor-area-foto:focus-within {
+    border-color: rgba(109, 20, 49, 0.50);
+    background: rgba(109, 20, 49, 0.05);
+}
+
+.repartidor-area-foto .repartidor-foto-icono {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 8px;
+    opacity: 0.60;
+}
+
+.repartidor-area-foto label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #344054;
+    margin-bottom: 10px;
+}
+
+.repartidor-area-foto .form-control {
+    max-width: 300px;
+    margin-inline: auto;
+}
+
+.repartidor-area-foto .form-text {
+    font-size: 0.75rem;
+    color: #98a2b3;
+    margin-top: 8px;
+}
+
+/* Vista previa de la foto */
+.repartidor-vista-previa {
+    max-width: 100%;
+    max-height: 280px;
+    margin-inline: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(109, 20, 49, 0.12);
+}
+
+/* ---- Estado vacío ----------------------------------------- */
+.repartidor-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 48px 20px;
+    text-align: center;
+    color: #98a2b3;
+}
+
+.repartidor-vacio-icono {
+    font-size: 3rem;
+    opacity: 0.45;
+}
+
+.repartidor-vacio p {
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* ---- Alertas internas ------------------------------------- */
+.contenido-empleados .alert,
+.repartidor-pagina .alert {
+    border-radius: 12px;
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+}
+
+/* ---- Separador y espaciador ------------------------------- */
+.repartidor-gap {
+    height: 10px;
+}
+
+/* ---- Botones grandes (mantiene compat. Bootstrap) --------- */
+.contenido-empleados .btn-lg,
+.repartidor-pagina .btn-lg {
+    min-height: 52px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* ---- Responsive: en escritorio limita el ancho ------------ */
+@media (min-width: 520px) {
+    .repartidor-contenedor {
+        margin-top: 24px;
+        margin-bottom: 24px;
+        min-height: calc(100vh - 48px);
+        border-radius: 20px;
+        box-shadow: 0 8px 48px rgba(109, 20, 49, 0.14);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .repartidor-tarjeta,
+    .contenido-empleados .btn-repartidor-primario,
+    .contenido-empleados .btn-repartidor-verde,
+    .contenido-empleados .btn-repartidor-contorno,
+    .repartidor-pagina .btn-repartidor-primario,
+    .repartidor-pagina .btn-repartidor-verde,
+    .repartidor-pagina .btn-repartidor-contorno {
+        transition: none;
+    }
+}
+/* Permite que el panel móvil de reparto conserve el desplazamiento de su contenido. */
+@media (max-width: 991.98px) {
+    /* Conserva la barra movil arriba y reserva el resto de la altura para el contenido. */
+    .pagina-repartidor .contenedor-empleados {
+        height: 100vh; /* Mantiene un contenedor movil del alto visible. */
+        height: 100dvh; /* Ajusta el alto al espacio dinamico del navegador movil. */
+        min-height: 0; /* Evita que el contenedor empuje fuera de lugar la barra superior. */
+        overflow: hidden; /* Deja el desplazamiento dentro del panel de contenido. */
+    } /* Finaliza el marco movil compartido. */
+
+    /* Conserva el desplazamiento vertical dentro del contenido debajo de la barra superior. */
+    .pagina-repartidor .contenido-empleados {
+        flex: 1 1 0%; /* Usa el espacio restante bajo la barra fija. */
+        width: 100%; /* Ocupa el ancho completo en el telefono. */
+        height: auto; /* Permite que el panel se mida dentro del contenedor flexible. */
+        min-height: 0; /* Habilita el scroll interno del contenido. */
+        margin-left: 0; /* Retira el espacio reservado al menu lateral en escritorio. */
+        overflow-x: hidden; /* Evita desplazamiento horizontal por tarjetas anchas. */
+        overflow-y: auto; /* Permite alcanzar todas las acciones de la entrega. */
+        overscroll-behavior-y: contain; /* Evita que el gesto desplace accidentalmente la pantalla exterior. */
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom)); /* Separa el final del contenido de los controles del sistema. */
+    } /* Finaliza el panel movil desplazable. */
+} /* Finaliza los ajustes de layout movil del repartidor. */
+/* Restablece reglas basicas de Bootstrap para que reparto siga legible si falla el CDN. */
+.repartidor-pagina, .pagina-repartidor { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; } /* Fija una escala legible en navegadores moviles. */
+.repartidor-pagina *, .pagina-repartidor * { box-sizing: border-box; } /* Mantiene dimensiones previsibles en todos los controles. */
+.repartidor-pagina h1, .pagina-repartidor h1 { margin: 0 0 0.5rem; font-size: 1.8rem; line-height: 1.2; font-weight: 700; } /* Evita encabezados gigantes si falta Bootstrap. */
+.repartidor-pagina h2, .pagina-repartidor h2 { margin: 0 0 0.5rem; font-size: 1.25rem; line-height: 1.25; font-weight: 700; } /* Normaliza titulos de pedido y seccion. */
+.repartidor-pagina p, .pagina-repartidor p { margin-top: 0; } /* Conserva la separacion basica de los textos. */
+.repartidor-pagina .d-flex, .pagina-repartidor .d-flex { display: flex; } /* Restaura las filas de la interfaz sin el CDN. */
+.repartidor-pagina .flex-column, .pagina-repartidor .flex-column { flex-direction: column; } /* Restaura los grupos verticales. */
+.repartidor-pagina .align-items-center, .pagina-repartidor .align-items-center { align-items: center; } /* Alinea marcas y botones. */
+.repartidor-pagina .align-items-start, .pagina-repartidor .align-items-start { align-items: flex-start; } /* Alinea las cabeceras de pedido. */
+.repartidor-pagina .justify-content-between, .pagina-repartidor .justify-content-between { justify-content: space-between; } /* Separa los extremos de cada fila. */
+.repartidor-pagina .justify-content-center, .pagina-repartidor .justify-content-center { justify-content: center; } /* Centra contenido cuando se solicita. */
+.repartidor-pagina .gap-2, .pagina-repartidor .gap-2 { gap: 0.5rem; } /* Restaura el espacio pequeno entre controles. */
+.repartidor-pagina .gap-3, .pagina-repartidor .gap-3 { gap: 1rem; } /* Restaura el espacio mediano entre controles. */
+.repartidor-pagina .p-3, .pagina-repartidor .p-3 { padding: 1rem; } /* Conserva el margen interior tactil. */
+.repartidor-pagina .mb-0, .pagina-repartidor .mb-0 { margin-bottom: 0; } /* Restaura la utilidad sin margen inferior. */
+.repartidor-pagina .mb-2, .pagina-repartidor .mb-2 { margin-bottom: 0.5rem; } /* Restaura la separacion corta. */
+.repartidor-pagina .mb-3, .pagina-repartidor .mb-3 { margin-bottom: 1rem; } /* Restaura la separacion entre acciones. */
+.repartidor-pagina .mb-4, .pagina-repartidor .mb-4 { margin-bottom: 1.5rem; } /* Separa encabezados y contenido. */
+.repartidor-pagina .mt-2, .pagina-repartidor .mt-2 { margin-top: 0.5rem; } /* Restaura la separacion superior corta. */
+.repartidor-pagina .mt-3, .pagina-repartidor .mt-3 { margin-top: 1rem; } /* Restaura la separacion superior media. */
+.repartidor-pagina .w-100, .pagina-repartidor .w-100 { width: 100%; } /* Extiende acciones tactiles al ancho disponible. */
+.repartidor-pagina .text-center, .pagina-repartidor .text-center { text-align: center; } /* Restaura la alineacion central. */
+.repartidor-pagina .text-secondary, .pagina-repartidor .text-secondary { color: #667085; } /* Mantiene contraste para etiquetas secundarias. */
+.repartidor-pagina .text-decoration-none, .pagina-repartidor .text-decoration-none { text-decoration: none; } /* Retira subrayados en enlaces de accion. */
+.repartidor-pagina .text-body, .pagina-repartidor .text-body { color: #172033; } /* Conserva texto oscuro para enlaces de marca. */
+.repartidor-pagina .fw-bold, .pagina-repartidor .fw-bold { font-weight: 700; } /* Restaura peso de encabezados y datos clave. */
+.repartidor-pagina .fw-semibold, .pagina-repartidor .fw-semibold { font-weight: 600; } /* Restaura etiquetas seminegritas. */
+.repartidor-pagina .small, .pagina-repartidor .small { font-size: 0.875rem; } /* Evita que texto auxiliar herede escala de encabezados. */
+.repartidor-pagina .h3, .pagina-repartidor .h3 { font-size: 1.75rem; line-height: 1.2; } /* Restaura el titulo de la pagina. */
+.repartidor-pagina .h5, .pagina-repartidor .h5 { font-size: 1.125rem; line-height: 1.2; } /* Restaura el tamano del folio de pedido. */
+.repartidor-pagina .fs-5, .pagina-repartidor .fs-5 { font-size: 1.25rem; } /* Destaca el monto sin agrandar el resto del texto. */
+.repartidor-pagina .badge, .pagina-repartidor .badge { display: inline-block; padding: 0.35em 0.65em; border-radius: 999px; font-size: 0.75rem; font-weight: 700; } /* Restaura insignias compactas de estado. */
+.repartidor-pagina .text-bg-primary, .pagina-repartidor .text-bg-primary { background: #6d1431; color: #fff; } /* Distingue los pedidos asignados. */
+.repartidor-pagina .text-bg-warning, .pagina-repartidor .text-bg-warning { background: #fff0cf; color: #744210; } /* Distingue pedidos en ruta. */
+.repartidor-pagina .text-bg-success, .pagina-repartidor .text-bg-success { background: #d1e7dd; color: #0f5132; } /* Distingue operaciones exitosas. */
+.repartidor-pagina .btn, .pagina-repartidor .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.55rem 0.9rem; border: 1px solid transparent; border-radius: 0.6rem; font: inherit; text-align: center; text-decoration: none; cursor: pointer; } /* Asegura botones utilizables sin Bootstrap. */
+.repartidor-pagina .btn-lg, .pagina-repartidor .btn-lg { min-height: 52px; padding: 0.75rem 1rem; font-size: 1rem; font-weight: 700; } /* Conserva el tamano tactil solicitado. */
+.repartidor-pagina .btn-sm, .pagina-repartidor .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.875rem; } /* Conserva los controles compactos. */
+.repartidor-pagina .btn-success, .pagina-repartidor .btn-success { background: #198754; color: #fff; } /* Marca las acciones de avance positivo. */
+.repartidor-pagina .btn-warning, .pagina-repartidor .btn-warning { background: #ffc107; color: #212529; } /* Resalta el inicio de ruta. */
+.repartidor-pagina .btn-danger, .pagina-repartidor .btn-danger { background: #dc3545; color: #fff; } /* Marca las confirmaciones de fallo. */
+.repartidor-pagina .btn-secondary, .pagina-repartidor .btn-secondary { background: #6c757d; color: #fff; } /* Presenta la accion para cancelar. */
+.repartidor-pagina .btn-outline-danger, .pagina-repartidor .btn-outline-danger { border-color: #dc3545; background: #fff; color: #dc3545; } /* Conserva el boton de reporte. */
+.repartidor-pagina .rounded-3, .pagina-repartidor .rounded-3 { border-radius: 0.75rem; } /* Redondea controles y superficies. */
+.repartidor-pagina .rounded-pill, .pagina-repartidor .rounded-pill { border-radius: 999px; } /* Redondea las etiquetas de estado. */
+.repartidor-pagina .alert, .pagina-repartidor .alert { padding: 0.85rem 1rem; border: 1px solid transparent; border-radius: 0.75rem; } /* Mantiene legibles los mensajes. */
+.repartidor-pagina .alert-success, .pagina-repartidor .alert-success { border-color: #a3cfbb; background: #d1e7dd; color: #0f5132; } /* Aplica el aviso de exito. */
+.repartidor-pagina .alert-danger, .pagina-repartidor .alert-danger { border-color: #f1aeb5; background: #f8d7da; color: #842029; } /* Aplica el aviso de error. */
+.repartidor-pagina .form-label, .pagina-repartidor .form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; } /* Asocia cada campo con su etiqueta. */
+.repartidor-pagina .form-control, .pagina-repartidor .form-control { display: block; width: 100%; min-height: 44px; padding: 0.55rem 0.75rem; border: 1px solid #ced4da; border-radius: 0.5rem; background: #fff; color: #212529; font: inherit; } /* Mantiene campos tactiles y legibles. */
+.repartidor-pagina .form-control-lg, .pagina-repartidor .form-control-lg { min-height: 52px; font-size: 1rem; } /* Aumenta el area de captura en celular. */
+.repartidor-pagina .form-text, .pagina-repartidor .form-text { display: block; margin-top: 0.35rem; color: #667085; font-size: 0.85rem; } /* Explica el limite de archivo sin depender del CDN. */
+.repartidor-pagina .modal, .pagina-repartidor .modal { display: none; } /* Mantiene oculto el formulario de reporte hasta abrirlo. */
+.repartidor-pagina .modal.modal-visible, .pagina-repartidor .modal.modal-visible { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 1rem; background: rgba(25, 15, 20, 0.55); } /* Muestra una capa modal centrada sobre la tarjeta. */
+.repartidor-pagina .modal-dialog, .pagina-repartidor .modal-dialog { width: min(100%, 420px); margin: auto; } /* Limita el ancho del dialogo en pantallas grandes. */
+.repartidor-pagina .modal-content, .pagina-repartidor .modal-content { overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 1rem; background: #fff; box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2); } /* Presenta el formulario como una tarjeta modal. */
+.repartidor-pagina .modal-header, .pagina-repartidor .modal-header, .repartidor-pagina .modal-body, .pagina-repartidor .modal-body, .repartidor-pagina .modal-footer, .pagina-repartidor .modal-footer { padding: 1rem; } /* Da espacio tactil al contenido del modal. */
+.repartidor-pagina .modal-header, .pagina-repartidor .modal-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #dee2e6; } /* Separa titulo y cierre. */
+.repartidor-pagina .modal-footer, .pagina-repartidor .modal-footer { display: flex; justify-content: flex-end; gap: 0.5rem; border-top: 1px solid #dee2e6; } /* Agrupa cancelar y guardar. */
+.repartidor-pagina .modal-title, .pagina-repartidor .modal-title { margin: 0; font-size: 1.15rem; font-weight: 600; } /* Ajusta el titulo del modal. */
+.repartidor-pagina .btn-close, .pagina-repartidor .btn-close { width: 2rem; height: 2rem; border: 0; background: transparent; color: #555; font-size: 1.5rem; cursor: pointer; } /* Hace visible y accesible la accion cerrar. */
+.repartidor-pagina .btn-close::before, .pagina-repartidor .btn-close::before { content: "×"; } /* Dibuja el icono de cierre sin recursos externos. */
+.repartidor-pagina .repartidor-tarjeta { padding: 1rem; } /* Conserva margen interior si no carga la utilidad Bootstrap. */
+.repartidor-pagina .btn-repartidor-verde { margin-bottom: 0.75rem; } /* Separa el acceso a evidencia de la consulta de cliente. */
+@media (min-width: 576px) { .repartidor-pagina .p-sm-4 { padding: 1.5rem; } } /* Restaura el mayor espaciado en pantallas amplias. */
+@media (min-width: 992px) { .pagina-repartidor .col-lg-6 { width: 50%; } } /* Restaura las dos columnas del detalle en escritorio. */
+/* Presenta las acciones verdes con fondo blanco y contorno visible como el boton de reporte. */
+.repartidor-pagina .btn-repartidor-outline-verde { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 0.75rem 1rem; border: 1px solid #198754; border-radius: 0.75rem; background: #fff; color: #198754; font-size: 1rem; font-weight: 700; text-align: center; text-decoration: none; box-shadow: none; } /* Conserva el tamano tactil y el estilo delineado en la lista del repartidor. */
+.repartidor-pagina .btn-repartidor-outline-verde:hover, .repartidor-pagina .btn-repartidor-outline-verde:focus { border-color: #146c43; background: #f0f9f4; color: #146c43; } /* Marca la interaccion con un verde suave y legible. */

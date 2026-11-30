@@ -35,7 +35,7 @@ $clienteSeleccionadoVista = isset($clienteSeleccionado) && is_array($clienteSele
     <!-- Reutiliza el layout lateral y las tarjetas del módulo de empleados. -->
     <link href="assets/css/empleados.css" rel="stylesheet">
     <!-- Reutiliza los colores compartidos del proyecto. -->
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Carga la lógica de búsqueda para recargar el listado al borrar el filtro. -->
     <script src="assets/js/clientes.js?v=2" defer></script>
     <!-- Carga el comportamiento compartido de navegación con defer. -->
@@ -46,8 +46,9 @@ $clienteSeleccionadoVista = isset($clienteSeleccionado) && is_array($clienteSele
 <body class="pagina-empleados">
     <!-- Reutiliza el contenedor de navegación y contenido del Sprint 1. -->
     <div class="contenedor-empleados d-flex min-vh-100">
+        <?php require dirname(__DIR__) . '/partials/barra_superior_movil.php'; ?>
         <!-- Reutiliza el menú lateral del módulo de empleados. -->
-        <aside class="barra-empleados d-flex flex-column p-3" aria-label="Navegación del sistema">
+        <aside class="barra-empleados d-flex flex-column" id="barraLateralModulo" aria-label="Navegación del sistema">
             <!-- Presenta el logotipo y nombre del sistema. -->
             <a class="marca-empleados d-flex align-items-center gap-3 text-decoration-none" href="index.php" aria-label="El Güero, inicio">
                 <!-- Usa el logotipo existente. -->

@@ -33,13 +33,13 @@ $tipoAlertaPedidoVista = isset($tipoAlertaPedido) && $tipoAlertaPedido === 'succ
     <!-- Reutiliza el layout y los estilos laterales existentes. -->
     <link href="assets/css/empleados.css" rel="stylesheet">
     <!-- Reutiliza la paleta cálida definida por el sistema. -->
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Reutiliza las superficies y tarjetas ya existentes en el catálogo. -->
     <link href="assets/css/productos.css" rel="stylesheet">
     <!-- Carga el componente Bootstrap Collapse desde un archivo externo. -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
     <!-- Carga el comportamiento externo que controla las categorías de navegación. -->
-    <script src="assets/js/navegacion.js?v=menu-persistente-2" defer></script>
+    <script src="assets/js/navegacion.js?v=menu-movil-3" defer></script>
 <!-- Finaliza la cabecera de la página. -->
 </head>
 <!-- Inicia la página con el fondo cálido común de los módulos. -->
@@ -102,8 +102,8 @@ $tipoAlertaPedidoVista = isset($tipoAlertaPedido) && $tipoAlertaPedido === 'succ
             <?php endif; ?>
             <!-- Informa claramente cuando no hay pedidos que preparar. -->
             <?php if ($pedidosVista === []): ?>
-                <!-- Usa una alerta informativa con la paleta Bootstrap existente. -->
-                <div class="alert alert-info rounded-4" role="status">No hay pedidos pendientes por preparar.</div>
+                <!-- Comunica de forma neutral que no hay pedidos pendientes por preparar. -->
+                <div class="estado-vacio" role="status">No hay pedidos pendientes por preparar.</div>
             <!-- Presenta las tarjetas cuando el modelo encontró pedidos abiertos. -->
             <?php else: ?>
                 <!-- Recorre la lista agrupada que entrega el modelo. -->

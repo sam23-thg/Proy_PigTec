@@ -1,0 +1,15 @@
+/* Colorea el borde superior de la columna de pedidos asignados. */
+.estado-asignado-azul {
+    border-top-color: #2563eb !important; /* Usa un azul visible dentro de la paleta existente. */
+}
+
+/* Colorea el contador de pedidos asignados con texto de alto contraste. */
+.insignia-asignado-azul {
+    color: #fff !important; /* Mantiene legible el numero del contador. */
+    background-color: #2563eb !important; /* Distingue el estado asignado de los otros estados. */
+}
+
+/* Colorea el borde lateral de cada tarjeta del estado asignado. */
+.tarjeta-entrega-asignada-azul {
+    border-left-color: #2563eb !important; /* Vincula visualmente las tarjetas con su columna. */
+}

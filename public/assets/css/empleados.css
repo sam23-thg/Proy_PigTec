@@ -14,7 +14,15 @@
     /* Destaca la navegación activa con un verde suave. */
 }
 
-/* Finaliza las variables cromáticas de la lista. */
+/* Colores del sidebar oscuro (gradiente vino) reutilizados en toda la barra lateral. */
+:root {
+    --sidebar-texto: #ffffff;
+    --sidebar-texto-suave: rgba(255, 255, 255, 0.72);
+    --sidebar-borde: rgba(255, 255, 255, 0.12);
+    --sidebar-hover: rgba(255, 255, 255, 0.10);
+    --sidebar-activo-bg: rgba(255, 255, 255, 0.16);
+    --sidebar-activo-borde: rgba(243, 191, 209, 0.80);
+}
 
 /* Aplica el fondo, el texto y la tipografía general a la pantalla administrativa. */
 .pagina-empleados {
@@ -62,6 +70,12 @@
     /* Separa el menú del contenido con el borde beige. */
     background-color: var(--empleados-superficie);
     /* Mantiene el área lateral blanca como en Figma. */
+    width: 260px;
+    flex-basis: 260px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(160deg, #8b193b 0%, #6d1431 58%, #520d24 100%);
+    color: #fff;
+    transition: width 240ms ease, flex-basis 240ms ease, transform 240ms ease;
 }
 
 .barra-empleados nav {
@@ -74,15 +88,45 @@
 
 /* Finaliza las dimensiones y superficie de la barra lateral. */
 
-/* Estiliza la marca lateral para que conserve el color de texto del diseño. */
+/* Estiliza la marca lateral para que muestre texto blanco sobre el fondo vino. */
 .marca-empleados {
-    min-height: 56px;
-    /* Mantiene la altura del bloque de marca Figma. */
-    color: var(--empleados-texto);
-    /* Evita el color azul predeterminado de los enlaces. */
+    min-height: 72px;
+    color: var(--sidebar-texto);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--sidebar-borde);
+    margin-bottom: 4px;
 }
 
-/* Finaliza los estilos del enlace de marca. */
+.marca-empleados .fw-bold {
+    color: var(--sidebar-texto);
+}
+
+.marca-empleados .small {
+    color: var(--sidebar-texto-suave) !important;
+}
+
+/* Estiliza el enlace de inicio dentro del sidebar oscuro. */
+.enlace-inicio-navegacion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    margin: 6px 0 2px;
+    border: 1px solid var(--sidebar-borde);
+    border-radius: 10px;
+    color: var(--sidebar-texto);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 150ms ease;
+}
+
+.enlace-inicio-navegacion:hover,
+.enlace-inicio-navegacion:focus-visible {
+    background: var(--sidebar-hover);
+    color: var(--sidebar-texto);
+    outline: none;
+}
 
 /* Proporciona una base redonda para la inicial de la marca cuando el recurso gráfico no está disponible en el repositorio. */
 .distintivo-marca {
@@ -102,75 +146,75 @@
 
 /* Finaliza la insignia textual de marca. */
 
-/* Reduce el contraste del rótulo de categoría del menú lateral. */
-.titulo-navegacion {
-    color: var(--empleados-secundario);
-    /* Usa el tono secundario documentado por el diseño. */
+/* Reduce el contraste del rótulo de categoría del menú lateral —
+   sobreescribe el color oscuro heredado de las variables de empleados. */
+.barra-empleados .titulo-navegacion {
+    color: var(--sidebar-texto) !important;
     letter-spacing: 0.06em;
-    /* Separa levemente las letras del rótulo superior. */
 }
 
-/* Finaliza la etiqueta de grupo de navegación. */
-
-/* Mantiene el color de los enlaces laterales no activos. */
+/* Mantiene el color blanco de los enlaces laterales sobre el fondo oscuro. */
 .enlace-navegacion {
-    color: var(--empleados-secundario);
-    /* Distingue el texto inactivo de la opción seleccionada. */
+    color: var(--sidebar-texto);
     font-size: 0.9rem;
-    /* Ajusta la lectura del menú compacto. */
 }
 
 /* Finaliza el estilo base de los enlaces de navegación. */
 
-/* Resalta la opción activa sin perder el contraste sobre el fondo claro. */
+/* Resalta la opción activa con borde y fondo semitransparente claro. */
 .enlace-navegacion.activo {
-    background-color: #fce7ef;
-    /* Aplica un relleno verde muy pálido para el estado activo. */
-    color: #2d2d2d;
-    /* Refuerza el contraste del enlace seleccionado. */
+    background-color: var(--sidebar-activo-bg);
+    border-left-color: var(--sidebar-activo-borde) !important;
+    color: var(--sidebar-texto) !important;
     font-weight: 600;
-    /* Señala la página actual dentro del menú. */
 }
 
-/* Finaliza el estilo activo de navegación. */
-
-/* Presenta el separador superior de la identidad de sesión del menú. */
+/* Pie del menú: fondo semitransparente oscuro, texto blanco. */
 .sesion-empleado {
     position: sticky;
     bottom: 0;
     z-index: 1;
     min-height: 51px;
-    background-color: var(--empleados-superficie);
-    /* Apila identidad y salida para conservar el acceso al pie. */
     flex-direction: column;
-    /* Ocupa el ancho completo de la parte inferior de la barra. */
     align-items: stretch !important;
-    /* Evita que el menú largo comprima el pie de sesión. */
     flex-shrink: 0;
-    /* Coincide con la altura del bloque de sesión del diseño. */
-    border-top: 1px solid var(--empleados-borde);
-    /* Separa la identidad del resto del menú. */
+    padding: 12px 16px 16px;
+    width: 100%;
+    border-top: 1px solid var(--sidebar-borde);
+    background: #3d0d1c;
+    color: var(--sidebar-texto);
 }
 
-/* Finaliza el contenedor de sesión lateral. */
+.sesion-empleado .small {
+    color: var(--sidebar-texto) !important;
+}
 
-/* Dibuja el avatar textual compacto del administrador actual. */
+.sesion-empleado .text-secondary {
+    color: var(--sidebar-texto-suave) !important;
+}
+
+.sesion-empleado .enlace-cerrar-sesion {
+    border-color: rgba(255, 255, 255, 0.40);
+    color: var(--sidebar-texto);
+    background: rgba(255, 255, 255, 0.07);
+    margin-top: 8px;
+}
+
+.sesion-empleado .enlace-cerrar-sesion:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.70);
+    color: var(--sidebar-texto);
+}
+
+/* Avatar semitransparente claro sobre fondo oscuro. */
 .avatar-empleado {
     flex: 0 0 36px;
-    /* Mantiene el tamaño circular aunque el nombre sea largo. */
     width: 36px;
-    /* Coincide con las dimensiones del avatar Figma. */
     height: 36px;
-    /* Conserva la proporción cuadrada previa al redondeo. */
-    background-color: #fce7ef;
-    /* Asocia el avatar a la paleta suave de la marca. */
-    color: #2d2d2d;
-    /* Mantiene legibles las iniciales. */
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--sidebar-texto);
     font-size: 0.75rem;
-    /* Ajusta las iniciales al tamaño del círculo. */
 }
-
-/* Finaliza los estilos del avatar de administrador. */
 
 /* Limita la superficie de trabajo al ancho disponible sin ampliar su contenido. */
 .contenido-empleados {
@@ -195,64 +239,6 @@
     /* Cubre el área de trabajo sin estirar la imagen. */
     background-size: cover;
 }
-
-.enlace-inicio-navegacion {
-    display: flex;
-    /* Alinea el símbolo de inicio con su rótulo. */
-    align-items: center;
-    /* Separa el símbolo y el texto del acceso. */
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--empleados-borde);
-    border-radius: 0.5rem;
-    color: var(--empleados-texto);
-    text-decoration: none;
-}
-
-.enlace-inicio-navegacion:hover,
-.enlace-inicio-navegacion:focus-visible {
-    background-color: #e9e2f2;
-    color: var(--empleados-texto);
-}
-
-.sesion-empleado .enlace-cerrar-sesion {
-    flex-shrink: 0;
-    /* Separa el botón de salida de la identidad del usuario. */
-    margin-top: 0.75rem;
-}
-
-/* Finaliza el panel principal de empleados. */
-
-/* Aplica los colores de lectura secundarios a la ruta de navegación superior. */
-.miga-pan {
-    color: var(--empleados-secundario);
-    /* Separa la ruta de navegación del título principal. */
-}
-
-/* Finaliza el estilo de la ruta de navegación. */
-
-/* Delimita la tarjeta de datos con el trazo beige del sistema visual. */
-.tarjeta-lista {
-    border: 1px solid var(--empleados-borde);
-    /* Reproduce el contorno de las tarjetas de Figma. */
-    border-radius: 0.75rem;
-    /* Mantiene esquinas discretamente redondeadas. */
-    background-color: var(--empleados-superficie);
-    /* Da contraste a la tabla sobre el fondo marfil. */
-    box-shadow: 0 0.25rem 1.25rem rgba(43, 47, 39, 0.04);
-    /* Añade profundidad suave sin apartarse del diseño. */
-}
-
-/* Finaliza la tarjeta de usuarios. */
-
-/* Limita la anchura del campo de búsqueda en pantallas grandes. */
-.busqueda-empleados {
-    width: min(100%, 390px);
-    /* Conserva una caja compacta y permite ocupar todo el ancho en móvil. */
-}
-
-/* Finaliza el ancho del buscador. */
 
 /* Ajusta el tono del icono de búsqueda para que coincida con los controles neutros. */
 .busqueda-empleados .input-group-text {
@@ -362,22 +348,366 @@
 
 /* Finaliza el comportamiento de botones en la tabla. */
 
-/* Recorta el espacio horizontal en tabletas, conservando la tabla desplazable. */
-@media (max-width: 991.98px) {
-    .contenido-empleados {
-        width: calc(100% - 220px);
-        /* Ajusta el panel al ancho reducido de la barra en tabletas. */
-        flex-basis: calc(100% - 220px);
-        margin-left: 220px;
-    }
-
-    .barra-empleados {
-        width: 220px;
-        /* Conserva la correspondencia entre la barra y el espacio central. */
-        flex-basis: 220px;
-    }
-
-    /* Finaliza la adaptación del panel principal en dispositivos pequeños. */
+/* El p-3 de Bootstrap en el aside se cancela aquí; el padding
+   se aplica manualmente al contenido interior para que el pie
+   pueda extenderse de borde a borde. */
+.barra-empleados {
+    padding: 0 !important;
 }
 
-/* Finaliza el punto de adaptación responsiva. */
+/* El contenido desplazable de la barra (todo excepto el pie) recibe el padding. */
+.barra-empleados>*:not(.sesion-empleado) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.barra-empleados>.marca-empleados {
+    padding-top: 1rem;
+}
+
+.barra-empleados>.enlace-inicio-navegacion {
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+.barra-empleados>nav {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* ============================================================
+   Overrides del menú lateral sobre fondo vino
+   Usa body como prefijo para ganar especificidad sobre
+   paleta-rosa.css que se carga después de este archivo.
+   ============================================================ */
+
+/* Botones de categoría desplegable (título de grupo) */
+body .barra-empleados .boton-categoria-navegacion {
+    min-height: 52px;
+    margin: 0 0 6px;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.40) !important;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #fff !important;
+    box-shadow: none;
+}
+
+body .barra-empleados .boton-categoria-navegacion:hover,
+body .barra-empleados .boton-categoria-navegacion:focus-visible {
+    border-color: rgba(255, 255, 255, 0.55) !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(35, 10, 20, 0.22);
+    outline: none;
+}
+
+/* Flecha indicadora del desplegable */
+body .barra-empleados .boton-categoria-navegacion::after {
+    border-color: rgba(255, 255, 255, 0.80);
+}
+
+/* Contenedor del grupo de enlaces */
+body .barra-empleados .grupo-navegacion-contenido {
+    margin: 0 0 6px;
+}
+
+/* Cada enlace dentro de un grupo */
+body .barra-empleados .grupo-navegacion-contenido .enlace-navegacion {
+    display: block;
+    margin: 4px 0 4px 10px;
+    padding: 9px 12px !important;
+    border: 1px solid rgba(243, 191, 209, 0.35) !important;
+    border-left: 2px solid rgba(243, 191, 209, 0.60) !important;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff !important;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+
+body .barra-empleados .grupo-navegacion-contenido .enlace-navegacion:hover,
+body .barra-empleados .grupo-navegacion-contenido .enlace-navegacion:focus-visible {
+    border-color: rgba(255, 255, 255, 0.55) !important;
+    border-left-color: #f3bfd1 !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+    outline: none;
+}
+
+/* Enlace activo (página actual) */
+body .barra-empleados .grupo-navegacion-contenido .enlace-navegacion.activo {
+    border-color: rgba(255, 255, 255, 0.55) !important;
+    border-left-color: #f3bfd1 !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+/* Logo dentro de la barra oscura */
+.barra-empleados .logo-sistema {
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 4px;
+}
+
+/* ============================================================
+   Sidebar toggle — escritorio (≥ 992px) y móvil (< 992px)
+   Escritorio: abierto por defecto, se cierra con .menu-cerrado
+   Móvil: cerrado por defecto, se abre con .menu-abierto
+   ============================================================ */
+
+/* Botón × para cerrar la barra en escritorio (inyectado por JS como primer hijo del aside) */
+.boton-cerrar-barra-modulo {
+    display: none;
+    position: absolute;
+    top: 14px;
+    right: 10px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.10);
+    color: #fff;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+/* La barra necesita position relative para que el absolute funcione */
+.barra-empleados {
+    position: fixed !important;
+}
+
+.boton-cerrar-barra-modulo:hover,
+.boton-cerrar-barra-modulo:focus-visible {
+    background: rgba(255, 255, 255, 0.22);
+    outline: none;
+}
+
+/* Botón flotante para reabrir la barra cuando está cerrada en escritorio */
+/* El JS controla display: none / display: flex según el estado */
+.boton-reabrir-barra-modulo {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    z-index: 1031;
+    transform: translateY(-50%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    padding: 20px 0;
+    border: 0;
+    border-radius: 0 12px 12px 0;
+    background: #6d1431;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 4px 0 20px rgba(109, 20, 49, 0.30);
+    transition: background 150ms ease, width 150ms ease;
+}
+
+.boton-reabrir-barra-modulo:hover,
+.boton-reabrir-barra-modulo:focus-visible {
+    background: #8b193b;
+    width: 32px;
+    outline: none;
+}
+
+/* Botón hamburguesa en la cabecera del contenido (escritorio) para toggle del sidebar */
+.boton-toggle-sidebar-contenido {
+    display: none;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid rgba(109, 20, 49, 0.18);
+    border-radius: 10px;
+    background: rgba(109, 20, 49, 0.06);
+    color: #6d1431;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.boton-toggle-sidebar-contenido:hover,
+.boton-toggle-sidebar-contenido:focus-visible {
+    background: rgba(109, 20, 49, 0.14);
+    outline: none;
+}
+
+/* Botón hamburguesa: solo visible en móvil */
+.boton-hamburguesa-modulo {
+    display: none;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #6d1431;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(109, 20, 49, 0.22);
+    transition: background 150ms ease;
+}
+
+.boton-hamburguesa-modulo:hover,
+.boton-hamburguesa-modulo:focus-visible {
+    background: #8b193b;
+    outline: none;
+}
+
+/* Capa oscura de fondo para móvil */
+.superposicion-modulo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1025;
+    border: 0;
+    background: rgba(45, 18, 27, 0.42);
+    cursor: pointer;
+}
+
+.superposicion-modulo.visible {
+    display: block;
+}
+
+/* Barra superior fija del módulo (solo móvil) */
+.barra-superior-modulo {
+    display: none;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(109, 20, 49, 0.10);
+    box-shadow: 0 2px 8px rgba(109, 20, 49, 0.08);
+}
+
+.barra-superior-modulo .titulo-modulo-movil {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #172033;
+    margin: 0;
+}
+
+/* ---- Escritorio: abierto por defecto, se cierra con menu-cerrado ---- */
+@media (min-width: 992px) {
+    .barra-empleados {
+        transition: transform 260ms ease;
+    }
+
+    /* Cuando el JS agrega esta clase, la barra se desliza fuera */
+    .barra-empleados.menu-cerrado {
+        transform: translateX(-260px);
+    }
+
+    /* El contenido se expande al cerrar la barra */
+    .contenido-empleados {
+        transition: margin-left 260ms ease, width 260ms ease, flex-basis 260ms ease;
+    }
+
+    .barra-empleados.menu-cerrado~.contenido-empleados {
+        margin-left: 0 !important;
+        width: 100% !important;
+        flex-basis: 100% !important;
+    }
+
+    /* Muestra el botón × dentro de la barra solo en escritorio */
+    .boton-cerrar-barra-modulo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Muestra el botón toggle en la cabecera del contenido solo en escritorio */
+    .boton-toggle-sidebar-contenido {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* La visibilidad del botón flotante la controla el JS directamente */
+}
+
+/* ---- Móvil: cerrado por defecto, se abre con menu-abierto ---- */
+@media (max-width: 991.98px) {
+
+    /* Oculta la barra fija fuera del viewport */
+    .barra-empleados {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1030;
+        transform: translateX(-100%);
+        transition: transform 260ms ease;
+        width: min(280px, 88vw) !important;
+        flex-basis: min(280px, 88vw) !important;
+    }
+
+    /* La clase que agrega el JS la hace visible */
+    .barra-empleados.menu-abierto {
+        transform: translateX(0);
+    }
+
+    /* El contenido ocupa todo el ancho y el alto restante bajo la barra superior */
+    .contenido-empleados {
+        width: 100% !important;
+        flex: 1 1 0% !important;
+        min-height: 0;
+        margin-left: 0 !important;
+        height: auto;
+        overflow-y: auto;
+    }
+
+    /* Muestra el botón hamburguesa y la barra superior */
+    .boton-hamburguesa-modulo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .barra-superior-modulo {
+        display: flex;
+    }
+
+    /* El encabezado de página ya no necesita margen superior extra */
+    .encabezado-pagina {
+        margin-top: 0;
+    }
+
+    /* El contenedor para que la barra superior quede fuera del scroll */
+    .contenedor-empleados {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    /* El botón flotante de reapertura no aplica en móvil */
+    .boton-reabrir-barra-modulo {
+        display: none !important;
+    }
+}
+
+/* Botón ☰ inyectado por JS al inicio del área de contenido — solo escritorio */
+/* La visibilidad la controla el JS; el CSS solo define posición y forma */
+@media (min-width: 992px) {
+    .boton-toggle-sidebar-contenido {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        z-index: 1029;
+        margin: 0;
+    }
+}

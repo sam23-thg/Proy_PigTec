@@ -35,6 +35,21 @@ Aplicación web MVC para la gestión del sistema de la tocinería El Puerquito D
 - La ruta `index.php?c=pedido&a=pendientes` muestra los pedidos en estado PENDIENTE o EN_PREPARACION a usuarios ALMACEN y ADMINISTRADOR.
 - Cada tarjeta presenta el folio y la fecha de venta, y despliega por producto los kilogramos que deben prepararse.
 
+## Operación del repartidor
+
+- La ruta `index.php?c=repartidor&a=pedidos` muestra entregas pendientes a usuarios REPARTIDOR y ADMINISTRADOR; para REPARTIDOR, el modelo limita los resultados al `id_empleado` de la sesión.
+- Las rutas `index.php?c=repartidor&a=detalle&id=<id_pedido>` y `index.php?c=repartidor&a=evidencia&id=<id_pedido>` consultan los datos de contacto y registran la entrega solo si el pedido está dentro del alcance autorizado.
+- La evidencia se valida en el servidor por MIME real (`image/jpeg`, `image/png` o `image/webp`), se guarda bajo `public/uploads/evidencias/` y actualiza `distribution.evidencia_entrega_url`, `fecha_entrega` y `estado_entrega` usando los valores permitidos por el esquema existente.
+- El navegador previsualiza y comprime la fotografía con Canvas antes del envío; el formulario también permite guardar el nombre de quien recibe como evidencia textual si no se adjunta una imagen.
+
+## Facturación digital y WhatsApp
+
+- La ruta index.php?c=factura&a=factura&id=<id_venta> permite a VENTAS y ADMINISTRADOR consultar una venta existente, generar su comprobante PDF nativo 1.4 y actualizar el teléfono del cliente.
+- La ruta pública index.php?c=factura&a=descargar&v=<id_venta>&token=<firma> muestra el resumen y permite descargar el PDF sin sesión; el servidor valida el HMAC antes de servir el archivo.
+- El comprobante se guarda en public/uploads/facturas/ y el acceso HTTP directo a esa carpeta se bloquea para dirigir las descargas por el controlador.
+- Los teléfonos se validan como diez dígitos y se guardan en cliente.telefono; WhatsApp abre el enlace oficial con el código de país de México y un mensaje editable.
+- La clave HMAC se configura mediante FACTURA_CLAVE_SECRETA en .env y es independiente de las credenciales de base de datos.
+
 ## Control de cuentas de empleados
 
 - La ruta `index.php?c=empleado&a=lista` permite al administrador consultar, editar los datos personales y alternar el estado de las cuentas.

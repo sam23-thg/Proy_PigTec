@@ -15,13 +15,14 @@ $cuentaActiva = (int) ($empleadoDetalle['estado'] ?? 1) === 1; // Usa activo com
     <title>Información del usuario | El Güero</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="assets/css/empleados.css" rel="stylesheet">
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <script src="assets/js/navegacion.js?v=menu-persistente-2" defer></script>
     <script src="assets/js/registro-empleados.js" defer></script>
 </head>
 <body class="pagina-empleados">
     <div class="contenedor-empleados d-flex min-vh-100">
-        <aside class="barra-empleados d-flex flex-column p-3" aria-label="Navegación del sistema">
+        <?php require dirname(__DIR__) . '/partials/barra_superior_movil.php'; ?>
+        <aside class="barra-empleados d-flex flex-column" id="barraLateralModulo" aria-label="Navegación del sistema">
             <a class="marca-empleados d-flex align-items-center gap-3 text-decoration-none" href="index.php" aria-label="El Güero, inicio">
                 <!-- Usa el logotipo oficial en el encabezado uniforme del menú. -->
                 <img class="logo-sistema" src="assets/logoPIG.png" alt="Logotipo de El Güero">

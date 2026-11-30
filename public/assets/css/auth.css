@@ -438,30 +438,6 @@ body {
 
 /* Finaliza la alerta asociada al Login. */
 
-/* Distingue los mensajes de error con un rojo suave sin desajustar el resto del formulario. */
-.alerta-login.alert-danger {
-    border-color: #ff0000;
-    /* Define el borde de error. */
-    background-color: #ff0000;
-    /* Separa el aviso del fondo blanco de la tarjeta. */
-    color: #000000;
-    /* Mantiene contraste para el mensaje. */
-}
-
-/* Finaliza la paleta de error de autenticación. */
-
-/* Presenta un error técnico controlado con el mismo espacio de alerta del diseño. */
-.alerta-login.alert-warning {
-    border-color: #e6b800;
-    /* Identifica visualmente la falla de servicio. */
-    background-color: #fff3cd;
-    /* Conserva una superficie suave para el aviso técnico. */
-    color: #664d03;
-    /* Mantiene legible el mensaje de servicio. */
-}
-
-/* Finaliza la paleta de error técnico. */
-
 /* Encierra la marca tipográfica de error en un icono de tamaño controlado. */
 .icono-alerta {
     display: inline-flex;

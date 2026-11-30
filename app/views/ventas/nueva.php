@@ -65,7 +65,7 @@ $errorDetalleVenta = is_string($erroresCamposVenta['productos'] ?? null) ? $erro
     <!-- Reutiliza el layout y la barra lateral de los módulos anteriores. -->
     <link href="assets/css/empleados.css" rel="stylesheet">
     <!-- Reutiliza los tonos cálidos definidos para la interfaz. -->
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Reutiliza las superficies y controles de las tarjetas de producto. -->
     <link href="assets/css/productos.css" rel="stylesheet">
     <!-- Carga el comportamiento del carrito desde un archivo JavaScript independiente. -->
@@ -78,8 +78,9 @@ $errorDetalleVenta = is_string($erroresCamposVenta['productos'] ?? null) ? $erro
 <body class="pagina-empleados">
     <!-- Distribuye la navegación lateral y el contenido del punto de venta. -->
     <div class="contenedor-empleados d-flex min-vh-100">
+        <?php require dirname(__DIR__) . '/partials/barra_superior_movil.php'; ?>
         <!-- Reutiliza la barra lateral cálida de los demás módulos. -->
-        <aside class="barra-empleados d-flex flex-column p-3" aria-label="Navegación del sistema">
+        <aside class="barra-empleados d-flex flex-column" id="barraLateralModulo" aria-label="Navegación del sistema">
             <!-- Muestra la marca y lleva al inicio del sistema. -->
             <a class="marca-empleados d-flex align-items-center gap-3 text-decoration-none" href="index.php" aria-label="El Güero, inicio">
                 <!-- Presenta el logotipo oficial del sistema. -->
@@ -308,12 +309,10 @@ $errorDetalleVenta = is_string($erroresCamposVenta['productos'] ?? null) ? $erro
                                 <div data-detalle-oculto></div>
                                 <!-- Muestra errores detectados por el servidor en el detalle de venta. -->
                                 <div class="invalid-feedback <?= $errorDetalleVenta !== '' ? 'd-block' : '' ?>" data-error-carrito role="alert"><?= $escaparVenta($errorDetalleVenta) ?></div>
-                                <!-- Resume subtotal, IVA y total de la nota. -->
+                                <!-- Resume subtotal y total de la nota. -->
                                 <div class="mt-4 p-3 rounded-3 border bg-light">
-                                    <!-- Presenta el subtotal antes del impuesto. -->
+                                    <!-- Presenta la suma de los importes de los productos. -->
                                     <div class="d-flex justify-content-between small mb-2"><span>Subtotal:</span><strong data-subtotal-venta>$0.00</strong></div>
-                                    <!-- Presenta el IVA que se suma al subtotal. -->
-                                    <div class="d-flex justify-content-between small mb-2"><span>IVA (16%):</span><strong data-iva-venta>$0.00</strong></div>
                                     <!-- Presenta el total final de la nota. -->
                                     <div class="d-flex justify-content-between border-top pt-2 fw-bold"><span>Total a pagar:</span><strong data-total-venta>$0.00</strong></div>
                                 <!-- Cierra el resumen de importes. -->

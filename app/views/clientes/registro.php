@@ -33,7 +33,7 @@ $sesionClienteVista = isset($usuarioSesion) && is_array($usuarioSesion) ? $usuar
     <!-- Reutiliza el layout, la paleta cálida y la navegación de empleados del Sprint 1. -->
     <link href="assets/css/empleados.css" rel="stylesheet">
     <!-- Reutiliza los ajustes cromáticos compartidos del proyecto. -->
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Reutiliza la tarjeta y el estilo de campos de Registrar Producto. -->
     <link href="assets/css/productos.css" rel="stylesheet">
     <!-- Carga validación y búsqueda desde JavaScript independiente. -->
@@ -46,8 +46,9 @@ $sesionClienteVista = isset($usuarioSesion) && is_array($usuarioSesion) ? $usuar
 <body class="pagina-empleados">
     <!-- Distribuye la navegación común y el área principal de contenido. -->
     <div class="contenedor-empleados d-flex min-vh-100">
+        <?php require dirname(__DIR__) . '/partials/barra_superior_movil.php'; ?>
         <!-- Copia el contenedor lateral y la navegación de empleados/lista.php. -->
-        <aside class="barra-empleados d-flex flex-column p-3" aria-label="Navegación administrativa">
+        <aside class="barra-empleados d-flex flex-column" id="barraLateralModulo" aria-label="Navegación administrativa">
             <!-- Reproduce el enlace de marca del menú Sprint 1. -->
             <a class="marca-empleados d-flex align-items-center gap-3 text-decoration-none" href="index.php?c=empleado&amp;a=lista" aria-label="El Güero, lista de usuarios">
                 <!-- Reutiliza el logotipo original del sistema. -->

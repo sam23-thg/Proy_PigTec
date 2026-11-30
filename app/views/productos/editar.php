@@ -38,7 +38,7 @@ $estadoActivo = $productoVista !== null ? (bool) ($productoVista['estado'] ?? tr
     <link href="assets/css/empleados.css" rel="stylesheet">
     <!-- Carga los estilos específicos del módulo de productos e inventarios. -->
     <link href="assets/css/productos.css" rel="stylesheet">
-    <link href="assets/css/paleta-rosa.css" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Carga el script externo de validación y buscador con atributo defer. -->
     <script src="assets/js/productos.js" defer></script>
     <script src="assets/js/navegacion.js?v=menu-persistente-2" defer></script>
@@ -48,8 +48,9 @@ $estadoActivo = $productoVista !== null ? (bool) ($productoVista['estado'] ?? tr
 <body class="pagina-empleados">
     <!-- Organiza la barra de navegación lateral y el contenido central. -->
     <div class="contenedor-empleados d-flex min-vh-100">
+        <?php require dirname(__DIR__) . '/partials/barra_superior_movil.php'; ?>
         <!-- Renderiza la barra lateral fija en pantallas grandes. -->
-        <aside class="barra-empleados d-flex flex-column p-3" aria-label="Navegación del sistema">
+        <aside class="barra-empleados d-flex flex-column" id="barraLateralModulo" aria-label="Navegación del sistema">
             <!-- Presenta la identidad de marca de la tocinería como enlace. -->
             <a class="marca-empleados d-flex align-items-center gap-3 text-decoration-none" href="index.php" aria-label="El Güero, inicio">
                 <!-- Usa el logotipo oficial en el encabezado uniforme del menú. -->

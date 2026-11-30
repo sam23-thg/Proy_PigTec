@@ -245,12 +245,18 @@ class VentaController // Mantiene el flujo de venta separado de sus modelos y pl
                 $resultadoVenta = $this->venta->procesarVenta($datosVenta, $productosDetalle); // El trigger nativo controla la suficiencia de stock.
                 // Redirige al patrón GET cuando el SGBD confirma la nota.
                 if (($resultadoVenta['exito'] ?? false) === true) { // Evita duplicar ventas al refrescar el navegador.
-                    // Prepara la confirmación con el folio creado por el modelo.
-                    $_SESSION['resultadoVenta'] = ['tipo' => 'success', 'mensaje' => 'Venta registrada correctamente. Folio: ' . (int) $resultadoVenta['folio_nota'] . '.']; // Conserva solo datos de presentación.
-                    // Prepara la ruta que conserva el modo actual después de registrar la venta.
-                    $rutaRedireccionVenta = $ventaClienteEspecifico ? 'index.php?c=venta&a=nueva-cliente&id_cliente=' . rawurlencode($idClienteFijado) : 'index.php?c=venta&a=nueva'; // Conserva el cliente en el modo específico y el mostrador en el local.
-                    // Dirige de nuevo al formulario correcto sin repetir el POST.
-                    header('Location: ' . $rutaRedireccionVenta, true, 303); // Aplica el patrón POST-Redirect-GET.
+                    // Obtiene el identificador de la venta recién registrada para la redirección directa a facturación.
+                    $idVentaRegistrada = (int) ($resultadoVenta['id_venta'] ?? 0); // El modelo ya incluye este valor desde lastInsertId().
+                    // Almacena en sesión la bandera que indica que se viene de una venta recién registrada.
+                    $_SESSION['ventaRecienRegistrada'] = true; // La vista de factura la consumirá para mostrar la alerta de éxito.
+                    // Almacena el folio para el mensaje de confirmación opcional en la vista de factura.
+                    $_SESSION['folioVentaRegistrada'] = (int) ($resultadoVenta['folio_nota'] ?? 0); // Permite mostrar el folio en la alerta de la pantalla de factura.
+                    // Redirige directamente a la pantalla de facturación con el id de la venta creada.
+                    if (!$ventaClienteEspecifico) { // Distingue la venta local del registro asociado a un cliente.
+                        header('Location: index.php?c=factura&a=mostrador&id=' . $idVentaRegistrada, true, 303); // Envia la venta de mostrador al telefono temporal.
+                    } else { // Conserva el flujo existente para cliente formal.
+                        header('Location: index.php?c=factura&a=factura&id=' . $idVentaRegistrada, true, 303); // Envia la venta formal a la factura original.
+                    } // Termina la seleccion de destino de facturacion.
                     // Detiene el procesamiento después de enviar la redirección.
                     exit; // Impide renderizar una respuesta bajo el POST exitoso.
                 } // Finaliza el manejo de venta confirmada.

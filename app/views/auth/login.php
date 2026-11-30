@@ -24,174 +24,180 @@ $sesionIniciadaVista = !empty($modoSesionIniciada); // Reutiliza la página como
     <title>Iniciar sesión | Tocinería El Güero</title>
     <!-- Carga Bootstrap 5.3.3 desde jsDelivr con control de integridad del recurso. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link href="assets/css/paleta-rosa.css?v=menu-texto-blanco" rel="stylesheet">
+    <link href="assets/css/paleta-rosa.css?v=alertas-translucidas-20261130" rel="stylesheet">
     <!-- Carga el comportamiento de validación desde un archivo externo y sin código JavaScript en línea. -->
     <script src="assets/js/auth.js" defer></script>
-    <script src="assets/js/navegacion.js" defer></script>
+    <script src="assets/js/navegacion.js?v=sidebar-inicial-20261130" defer></script>
 <!-- Finaliza la cabecera del documento. -->
 </head>
 <!-- Inicia el contenido visible de la pantalla. -->
-<body class="bg-light">
-    <!-- Divide la pantalla en presentación de marca y zona de acceso con las columnas responsivas de Bootstrap. -->
-    <main class="container-fluid p-0">
-        <!-- Distribuye los dos paneles en una fila sin separación entre columnas. -->
-        <div class="row g-0 min-vh-100">
-            <!-- Presenta la bienvenida del sistema como panel lateral en escritorio y la oculta en móviles. -->
-            <aside class="panel-marca col-lg-5 d-none d-lg-flex flex-column bg-dark text-white p-5" aria-label="Presentación del sistema">
-                <!-- Agrupa el logotipo textual y la identificación de la tocinería. -->
-                <a class="d-flex align-items-center gap-3 text-white text-decoration-none" href="index.php?accion=login" aria-label="Tocinería El Güero, inicio">
-                    <!-- Presenta el archivo de marca compartido en todas las vistas de navegación. -->
-                    <img class="logo-sistema" src="assets/logoPIG.png" alt="Logotipo de El Güero">
-                    <!-- Representa el monograma de marca con utilidades de Bootstrap. -->
-                    <!-- Agrupa nombre comercial y descriptor en una columna compacta. -->
-                    <span class="d-flex flex-column">
-                        <!-- Muestra el nombre de la tocinería. -->
-                        <span class="fs-5 fw-semibold">El Güero</span>
-                        <!-- Muestra el descriptor del sistema de gestión. -->
-                        <span class="small text-white-50">Tocinería · Sistema de gestión</span>
-                    <!-- Cierra el bloque de identidad de marca. -->
+<body class="<?= $sesionIniciadaVista ? 'pagina-principal-sistema' : 'bg-light' ?>">
+<?php if ($sesionIniciadaVista): ?>
+    <!-- Presenta la pantalla inicial autenticada con navegación lateral y contenido central. -->
+    <div class="inicio-sistema">
+        <!-- Oscurece el contenido cuando el menú móvil se encuentra abierto. -->
+        <button class="superposicion-menu-principal d-lg-none" id="superposicionMenuPrincipal" type="button" aria-label="Cerrar menú lateral"></button>
+
+        <!-- Contiene la navegación lateral principal del sistema autenticado. -->
+        <aside class="barra-principal-sistema menu-cerrado" id="barraPrincipalSistema" aria-label="Menú principal">
+            <!-- Agrupa identidad de marca y controles de apertura y cierre del menú. -->
+            <header class="encabezado-barra-principal">
+                <!-- Lleva al usuario a la pantalla principal sin cambiar su sesión. -->
+                <a class="marca-barra-principal" href="index.php" aria-label="Ir a la pantalla principal">
+                    <!-- Presenta el logotipo existente del proyecto. -->
+                    <img src="assets/logoPIG.png" alt="Logotipo de El Güero">
+                    <!-- Identifica el nombre y el propósito del sistema. -->
+                    <span>
+                        <strong>El Güero</strong>
+                        <small>Tocinería · Sistema de gestión</small>
                     </span>
-                <!-- Cierra el enlace de identidad. -->
                 </a>
-                <!-- Muestra las opciones de navegación únicamente en el panel del usuario autenticado. -->
-                <?php if ($sesionIniciadaVista): ?>
-                    <!-- Reutiliza el menú común para mostrar los mismos módulos y roles en el inicio y en las demás vistas. -->
-                    <?php require dirname(__DIR__) . '/partials/menu_lateral.php'; ?>
-                <!-- Finaliza la condición que restringe el menú a la sesión iniciada. -->
-                <?php endif; ?>
-                <!-- Centra el mensaje de bienvenida entre la marca y el pie del panel. -->
-                <section class="my-auto py-5" aria-labelledby="titulo-bienvenida">
-                    <!-- Presenta el mensaje de bienvenida con la escala de títulos de Bootstrap. -->
-                    <h1 class="display-5 fw-bold mb-3" id="titulo-bienvenida">Bienvenido al sistema de la tocinería</h1>
-                    <!-- Resume el propósito general del sistema. -->
-                    <p class="lead text-white-50 mb-4">Administra ventas, inventario, pedidos y entregas desde un solo lugar.</p>
-                    <!-- Agrupa las áreas disponibles con etiquetas redondeadas de Bootstrap. -->
-                    <ul class="d-flex flex-wrap gap-2 list-unstyled mb-0" aria-label="Módulos del sistema">
-                        <!-- Identifica el módulo de ventas. -->
-                        <li><span class="badge rounded-pill text-bg-secondary">Ventas</span></li>
-                        <!-- Identifica el módulo de inventario. -->
-                        <li><span class="badge rounded-pill text-bg-secondary">Inventario</span></li>
-                        <!-- Identifica el módulo de pedidos. -->
-                        <li><span class="badge rounded-pill text-bg-secondary">Pedidos</span></li>
-                        <!-- Identifica el módulo de distribución. -->
-                        <li><span class="badge rounded-pill text-bg-secondary">Distribución</span></li>
-                    <!-- Cierra la lista de módulos. -->
-                    </ul>
-                <!-- Cierra el mensaje de bienvenida. -->
-                </section>
-                <!-- Muestra la acción de salida solo cuando la sesión ya fue autenticada. -->
-                <?php if ($sesionIniciadaVista): ?>
-                    <!-- Proporciona a cualquier usuario autenticado una acción visible para cerrar sesión. -->
-                    <a class="btn btn-outline-light w-100 mb-3" href="index.php?c=auth&amp;a=logout">Cerrar Sesión</a>
-                <!-- Oculta el cierre de sesión a visitantes que aún no tienen cuenta autenticada. -->
-                <?php endif; ?>
-                <!-- Muestra el crédito de la marca al final del panel lateral. -->
-                <p class="small text-white-50 mb-0">Todos los derechos reservados. Tocinería El Güero</p>
-            <!-- Cierra el panel de presentación de marca. -->
-            </aside>
-            <!-- Centra la tarjeta de Login en el espacio restante de la pantalla. -->
-            <section class="panel-principal-login <?= $sesionIniciadaVista ? 'panel-lobby' : 'panel-formulario-login' ?> col-12 col-lg-7 d-flex align-items-center justify-content-center p-0" aria-label="Área de acceso">
-                <!-- Limita la tarjeta mediante las columnas internas de Bootstrap y la centra horizontalmente. -->
-                <div class="row w-100 justify-content-center g-0">
-                    <!-- Ajusta el ancho de la tarjeta a escritorio y dispositivos pequeños. -->
-                    <div class="col-12 col-md-9 col-xl-6 px-0 ms-xl-2">
-                        <!-- Presenta el formulario en una tarjeta centrada con borde y sombra de Bootstrap. -->
-                        <div class="card border-0 shadow" aria-labelledby="titulo-login">
-                            <!-- Añade el espaciado interior estándar de Bootstrap al contenido. -->
-                            <div class="card-body p-4">
-                                <!-- Centra los elementos internos con la cuadrícula de doce columnas de Bootstrap. -->
-                                <div class="row g-0 justify-content-center">
-                                    <!-- Ajusta el contenido a una anchura interior cercana a los 346px de Figma. -->
-                                    <div class="col-11 ms-2">
-                                <!-- Presenta el título y la instrucción alineados a la izquierda. -->
-                                <header class="mt-3 mb-2">
-                                    <!-- Identifica el propósito de la pantalla o el área de sesión autenticada. -->
-                                    <h2 class="h3 fw-bold mb-2" id="titulo-login"><?= $sesionIniciadaVista ? htmlspecialchars((string) ($tituloPanel ?? 'Acceso autorizado'), ENT_QUOTES, 'UTF-8') : 'Iniciar sesión' ?></h2>
-                                    <!-- Indica al usuario qué debe hacer para continuar. -->
-                                    <p class="text-secondary mb-0"><?= $sesionIniciadaVista ? 'Tu sesión se encuentra activa.' : 'Ingresa tus credenciales para continuar.' ?></p>
-                                <!-- Cierra el encabezado de la tarjeta. -->
-                                </header>
-                                <!-- Muestra los errores técnicos o de credenciales encima de los campos. -->
-                                <?php if ($mensajeVista !== ''): ?>
-                                    <!-- Representa el mensaje en una alerta de éxito o error de Bootstrap y escapa el texto. -->
-                                    <div class="alert alert-<?= htmlspecialchars($tipoAlertaVista, ENT_QUOTES, 'UTF-8') ?> d-flex align-items-center gap-2" role="alert">
-                                        <!-- Muestra un símbolo de atención sin cargar una dependencia adicional. -->
-                                        <span class="fw-bold">Aviso:</span>
-                                        <!-- Presenta el mensaje escapado para evitar interpretar HTML externo. -->
-                                        <span><?= htmlspecialchars($mensajeVista, ENT_QUOTES, 'UTF-8') ?></span>
-                                    <!-- Cierra la alerta del formulario. -->
-                                    </div>
-                                <!-- Finaliza la condición que muestra alertas. -->
-                                <?php endif; ?>
-                                <!-- Muestra un resumen cuando el Front Controller confirma una sesión autenticada. -->
-                                <?php if ($sesionIniciadaVista): ?>
-                                    <!-- Presenta la identidad de la sesión sin duplicar los enlaces del menú lateral. -->
-                                    <div class="datos-sesion" role="group" aria-label="Datos de la sesión">
-                                        <!-- Presenta el usuario validado y escapa su contenido. -->
-                                        <p class="mb-2"><strong>Usuario:</strong> <?= htmlspecialchars((string) ($usuarioAutenticado ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
-                                        <!-- Presenta el rol autorizado y escapa su contenido. -->
-                                        <p class="mb-0"><strong>Área:</strong> <?= htmlspecialchars((string) ($tituloPanel ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
-                                    <!-- Cierra los datos informativos de la sesión. -->
-                                    </div>
-                                <!-- Muestra el formulario si todavía no hay una sesión autenticada. -->
-                                <?php else: ?>
-                                    <!-- Envía las credenciales mediante POST conservando la ruta aprobada del Front Controller. -->
-                                    <form id="formulario-login" action="index.php?accion=login" method="post" data-validacion-cliente novalidate>
-                                        <!-- Agrupa el rótulo, la caja de usuario y su validación. -->
-                                        <div class="mb-3">
-                                            <!-- Asocia el rótulo con el campo de usuario. -->
-                                            <label class="form-label fw-semibold" for="usuario">Usuario <span class="text-danger" aria-hidden="true">(*)</span></label>
-                                            <!-- Captura el nombre de usuario como texto requerido. -->
-                                            <input class="form-control form-control-lg" id="usuario" name="usuario" type="text" autocomplete="username" maxlength="50" placeholder="Ingresa tu usuario" required aria-describedby="error-usuario">
-                                            <!-- Informa el error accesible si el usuario deja el campo vacío. -->
-                                            <div class="invalid-feedback" id="error-usuario">Ingresa tu usuario.</div>
-                                        <!-- Cierra el grupo del nombre de usuario. -->
-                                        </div>
-                                        <!-- Agrupa el rótulo, la caja protegida y su validación. -->
-                                        <div class="mb-4">
-                                            <!-- Asocia el rótulo con el campo de contraseña. -->
-                                            <label class="form-label fw-semibold" for="contrasenia">Contraseña <span class="text-danger" aria-hidden="true">(*)</span></label>
-                                            <!-- Captura la clave con el tipo password para ocultar sus caracteres. -->
-                                            <input class="form-control form-control-lg" id="contrasenia" name="contrasenia" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required aria-describedby="error-contrasenia">
-                                            <!-- Informa el error accesible si el campo de contraseña está vacío. -->
-                                            <div class="invalid-feedback" id="error-contrasenia">Ingresa tu contraseña.</div>
-                                        <!-- Cierra el grupo de contraseña. -->
-                                        </div>
-                                        <!-- Reserva el bloque de ayuda de 32px presente en la tarjeta de Figma. -->
-                                        <p class="small text-secondary py-2 mb-0">¿Olvidaste tu contraseña? Contacta al administrador.</p>
-                                        <!-- Envía el formulario mediante un botón primario a todo lo ancho de la tarjeta. -->
-                                        <button class="btn btn-primary btn-lg w-100" type="submit">Ingresar</button>
-                                    <!-- Cierra el formulario de inicio de sesión. -->
-                                    </form>
-                                <!-- Finaliza la selección entre el formulario y el resumen de sesión. -->
-                                <?php endif; ?>
-                                <!-- Indica que el sistema está reservado para personal autorizado. -->
-                                <p class="small text-secondary d-flex align-items-center gap-2 mt-4 mb-0">
-                                    <!-- Añade un indicador sencillo de información en línea. -->
-                                    <span class="fw-semibold">Información:</span>
-                                    <!-- Presenta el aviso de acceso restringido. -->
-                                    <span>Acceso exclusivo para personal autorizado.</span>
-                                <!-- Cierra el aviso informativo. -->
-                                </p>
-                                    <!-- Cierra la columna interior que centra los componentes del formulario. -->
-                                    </div>
-                                <!-- Cierra la fila Bootstrap del contenido de la tarjeta. -->
-                                </div>
-                            <!-- Cierra el contenido de la tarjeta. -->
-                            </div>
-                        <!-- Cierra la tarjeta de inicio de sesión. -->
-                        </div>
-                    <!-- Cierra la columna responsiva de la tarjeta. -->
-                    </div>
-                <!-- Cierra la fila de centrado de tarjeta. -->
+
+                <!-- Agrupa los controles visibles junto a la marca. -->
+                <div class="controles-barra-principal">
+                    <!-- Abre el menú lateral en escritorio y móvil. -->
+                    <button class="boton-abrir-barra-principal" id="abrirBarraPrincipal" type="button" aria-label="Abrir menú principal" aria-controls="barraPrincipalSistema">☰</button>
+                    <!-- Cierra el menú lateral desde su interior. -->
+                    <button class="boton-cerrar-barra-principal" id="cerrarBarraPrincipal" type="button" aria-label="Cerrar menú principal" aria-controls="barraPrincipalSistema">×</button>
                 </div>
-            <!-- Cierra el panel del área de acceso. -->
+            </header>
+
+            <!-- Reutiliza las categorías existentes sin alterar permisos ni rutas. -->
+            <div class="navegacion-barra-principal">
+                <?php require dirname(__DIR__) . '/partials/menu_lateral.php'; ?>
+            </div>
+
+            <!-- Mantiene disponible el cierre de sesión al pie del menú. -->
+            <footer class="pie-barra-principal">
+                <a class="boton-cerrar-sesion-principal" href="index.php?c=auth&amp;a=logout">Cerrar sesión</a>
+            </footer>
+        </aside>
+
+        <!-- Presenta el área central de bienvenida y información de sesión. -->
+        <main class="contenido-principal-sistema" id="contenidoPrincipalSistema">
+            <!-- Reproduce la barra superior discreta de la referencia visual. -->
+            <header class="barra-superior-principal">
+                <!-- Permite abrir y cerrar la barra lateral desde el área central. -->
+                <button class="boton-hamburguesa-principal" id="abrirMenuCentralPrincipal" type="button" aria-label="Alternar menú lateral">☰</button>
+                <!-- Identifica el contexto actual dentro del sistema. -->
+                <div class="ruta-superior-principal">
+                    <span class="indicador-ruta-superior"></span>
+                    <strong>Panel Principal</strong>
+                    <span>›</span>
+                    <span>Inicio y estado de sesión</span>
+                </div>
+                <!-- Presenta la fecha actual sin datos controlados por la URL. -->
+                <time class="fecha-superior-principal" id="fechaPrincipalSistema"></time>
+            </header>
+
+            <!-- Agrupa el contenido en una sola tarjeta principal. -->
+            <section class="tarjeta-inicial-sistema" aria-labelledby="titulo-bienvenida-principal">
+                <!-- Presenta el mensaje de bienvenida y los accesos directos. -->
+                <header class="encabezado-inicial-sistema">
+                    <p class="etiqueta-centro-control">Tocinería El Güero · Centro de control</p>
+                    <h1 id="titulo-bienvenida-principal">Bienvenido al sistema de la tocinería</h1>
+                    <p>Administra ventas, inventario, pedidos y entregas desde un solo lugar.</p>
+                </header>
+
+                <!-- Agrupa accesos directos según los módulos disponibles en el proyecto. -->
+                <nav class="accesos-directos-iniciales" aria-label="Accesos directos">
+                    <a href="index.php?c=venta&amp;a=nueva" class="acceso-directo-inicial"><strong>Ventas</strong><span>Punto de venta</span></a>
+                    <a href="index.php?c=inventario&amp;a=catalogo" class="acceso-directo-inicial"><strong>Inventario</strong><span>Existencias</span></a>
+                    <a href="index.php?c=pedido&amp;a=pendientes" class="acceso-directo-inicial"><strong>Pedidos</strong><span>Órdenes</span></a>
+                    <a href="index.php?c=distribucion&amp;a=estado" class="acceso-directo-inicial"><strong>Distribución</strong><span>Entregas</span></a>
+                </nav>
+
+                <!-- Resume el estado de la autenticación actual. -->
+                <div class="estado-sesion-inicial">
+                    <!-- Agrupa autorización y confirmación en filas separadas como la referencia. -->
+                    <div class="fila-estado-sesion-principal">
+                        <div>
+                            <h2><?= htmlspecialchars((string) ($tituloPanel ?? 'Acceso autorizado'), ENT_QUOTES, 'UTF-8') ?></h2>
+                            <p><span class="indicador-sesion-activa"></span>Tu sesión se encuentra activa.</p>
+                        </div>
+
+                        <!-- Confirma visualmente que el acceso fue correcto. -->
+                        <div class="aviso-acceso-inicial">
+                            <span class="marca-aviso-sesion">✓</span>
+                            <span><strong>Aviso:</strong> <?= htmlspecialchars($mensajeVista !== '' ? $mensajeVista : 'Inicio de sesión correcto.', ENT_QUOTES, 'UTF-8') ?></span>
+                        </div>
+                    </div>
+
+                    <!-- Presenta únicamente los datos reales de la sesión autenticada. -->
+                    <div class="datos-sesion-inicial">
+                        <p><span>Usuario</span><strong><?= htmlspecialchars((string) ($usuarioAutenticado ?? ''), ENT_QUOTES, 'UTF-8') ?></strong></p>
+                        <p><span>Área</span><strong><?= htmlspecialchars((string) ($tituloPanel ?? ''), ENT_QUOTES, 'UTF-8') ?></strong></p>
+                    </div>
+
+                    <!-- Repite el aviso de acceso autorizado exigido por el proyecto. -->
+                    <p class="informacion-acceso-inicial"><strong>Información:</strong> Acceso exclusivo para personal autorizado.</p>
+                </div>
             </section>
-        <!-- Cierra la fila de paneles. -->
+        </main>
+    </div>
+<?php else: ?>
+    <!-- Conserva el diseño existente de acceso para visitantes sin sesión. -->
+    <main class="container-fluid p-0">
+        <div class="row g-0 min-vh-100">
+            <aside class="panel-marca col-lg-5 d-none d-lg-flex flex-column bg-dark text-white p-5" aria-label="Presentación del sistema">
+                <a class="d-flex align-items-center gap-3 text-white text-decoration-none" href="index.php?accion=login" aria-label="Tocinería El Güero, inicio">
+                    <img class="logo-sistema" src="assets/logoPIG.png" alt="Logotipo de El Güero">
+                    <span class="d-flex flex-column">
+                        <span class="fs-5 fw-semibold">El Güero</span>
+                        <span class="small text-white-50">Tocinería · Sistema de gestión</span>
+                    </span>
+                </a>
+                <section class="my-auto py-5" aria-labelledby="titulo-bienvenida">
+                    <h1 class="display-5 fw-bold mb-3" id="titulo-bienvenida">Bienvenido al sistema de la tocinería</h1>
+                    <p class="lead text-white-50 mb-4">Administra ventas, inventario, pedidos y entregas desde un solo lugar.</p>
+                </section>
+                <p class="small text-white-50 mb-0">Todos los derechos reservados. Tocinería El Güero</p>
+            </aside>
+
+            <section class="panel-principal-login panel-formulario-login col-12 col-lg-7 d-flex align-items-center justify-content-center p-0" aria-label="Área de acceso">
+                <div class="row w-100 justify-content-center g-0">
+                    <div class="col-12 col-md-9 col-xl-6 px-0 ms-xl-2">
+                        <div class="card border-0 shadow" aria-labelledby="titulo-login">
+                            <div class="card-body p-4">
+                                <header class="mt-3 mb-2">
+                                    <h2 class="h3 fw-bold mb-2" id="titulo-login">Iniciar sesión</h2>
+                                    <p class="text-secondary mb-0">Ingresa tus credenciales para continuar.</p>
+                                </header>
+
+                                <?php if ($mensajeVista !== ''): ?>
+                                    <div class="alert alert-<?= htmlspecialchars($tipoAlertaVista, ENT_QUOTES, 'UTF-8') ?> d-flex align-items-center gap-2" role="alert">
+                                        <span class="fw-bold">Aviso:</span>
+                                        <span><?= htmlspecialchars($mensajeVista, ENT_QUOTES, 'UTF-8') ?></span>
+                                    </div>
+                                <?php endif; ?>
+
+                                <form id="formulario-login" action="index.php?accion=login" method="post" data-validacion-cliente novalidate>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold" for="usuario">Usuario <span class="text-danger" aria-hidden="true">(*)</span></label>
+                                        <input class="form-control form-control-lg" id="usuario" name="usuario" type="text" autocomplete="username" maxlength="50" placeholder="Ingresa tu usuario" required aria-describedby="error-usuario">
+                                        <div class="invalid-feedback" id="error-usuario">Ingresa tu usuario.</div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label fw-semibold" for="contrasenia">Contraseña <span class="text-danger" aria-hidden="true">(*)</span></label>
+                                        <input class="form-control form-control-lg" id="contrasenia" name="contrasenia" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required aria-describedby="error-contrasenia">
+                                        <div class="invalid-feedback" id="error-contrasenia">Ingresa tu contraseña.</div>
+                                    </div>
+                                    <p class="small text-secondary py-2 mb-0">¿Olvidaste tu contraseña? Contacta al administrador.</p>
+                                    <button class="btn btn-primary btn-lg w-100" type="submit">Ingresar</button>
+                                </form>
+
+                                <p class="small text-secondary d-flex align-items-center gap-2 mt-4 mb-0">
+                                    <span class="fw-semibold">Información:</span>
+                                    <span>Acceso exclusivo para personal autorizado.</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-    <!-- Cierra el contenedor principal. -->
     </main>
-<!-- Cierra el cuerpo del documento. -->
+<?php endif; ?>
 </body>
 <!-- Finaliza el documento HTML. -->
 </html>
