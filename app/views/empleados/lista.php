@@ -192,17 +192,19 @@ $etiquetasRoles = [ // Mantiene los nombres técnicos separados de los nombres v
                                         <td><span class="badge etiqueta-rol rounded-pill"><?= $escaparHtml($rolVisibleVista) ?></span></td>
                                         <!-- Muestra el teléfono o una indicación si el dato está vacío. -->
                                         <td><?= $escaparHtml((string) ($empleadoVista['telefono'] ?? '')) ?: '—' ?></td>
-                                        <!-- Muestra el estado actual sin permitir modificarlo desde la tabla. -->
+                                        <!-- Permite cambiar el estado de la cuenta desde su insignia en la lista. -->
                                         <td>
-                                            <!-- Presenta una insignia verde cuando la cuenta puede iniciar sesión. -->
-                                            <?php if ($cuentaActivaVista): ?>
-                                                <span class="badge rounded-pill text-bg-success">🟢 Activo</span>
-                                            <!-- Presenta una insignia roja cuando la cuenta está bloqueada. -->
-                                            <?php else: ?>
-                                                <span class="badge rounded-pill text-bg-danger">🔴 Inactivo</span>
-                                            <!-- Finaliza la selección de insignia de solo lectura. -->
-                                            <?php endif; ?>
-                                        <!-- Cierra la celda informativa de estado. -->
+                                            <!-- Envía la alternancia del estado con protección CSRF. -->
+                                            <form action="index.php?c=empleado&amp;a=ver" method="post" class="m-0">
+                                                <!-- Identifica la cuenta cuya insignia se activó. -->
+                                                <input type="hidden" name="id_empleado" value="<?= $idEmpleadoVista ?>">
+                                                <!-- Incluye el token administrativo generado para esta lista. -->
+                                                <input type="hidden" name="token_administracion" value="<?= $escaparHtml((string) ($_SESSION['tokenAdministracionEmpleado'] ?? '')) ?>">
+                                                <!-- Envía la acción de alternancia que el controlador valida. -->
+                                                <button class="badge rounded-pill border-0 <?= $cuentaActivaVista ? 'text-bg-success' : 'text-bg-danger' ?>" type="submit" name="accion_empleado" value="cambiar_estado" aria-label="<?= $cuentaActivaVista ? 'Inhabilitar' : 'Habilitar' ?> cuenta de <?= $escaparHtml((string) ($empleadoVista['nombre_completo'] ?? 'empleado')) ?>"><?= $cuentaActivaVista ? 'Activo' : 'Inactivo' ?></button>
+                                            <!-- Cierra el formulario de cambio de estado. -->
+                                            </form>
+                                        <!-- Cierra la celda interactiva de estado. -->
                                         </td>
                                         <!-- Presenta acciones con texto visible y etiquetas accesibles. -->
                                         <td class="text-end">

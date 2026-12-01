@@ -66,12 +66,19 @@ error_log
 /doc/sprint1/tasks.md
 /doc/sprint1/ui_design_guide.md
 
-# Archivos de documentación del Sprint 2 que deben aparecer en Git
+# Archivos de documentación del Sprint 2 que nodeben aparecer en Git
 /doc/sprint2/*
 /doc/sprint2/architecture_context.md
 /doc/sprint2/requirements.md
 /doc/sprint2/tasks.md
 /doc/sprint2/ui_design_guide.md
+
+# Archivos de documentación del Sprint 3 que no deben aparecer en Git
+/doc/sprint3/*
+/doc/sprint3/architecture_context.md
+/doc/sprint3/requirements.md
+/doc/sprint3/tasks.md
+/doc/sprint3/ui_design_guide.md
 
 # Archivos de instrucciones y configuración local de agentes
 /agents.md
@@ -79,3 +86,11 @@ error_log
 /AGENT.md
 /.codex/
 *.agent.md
+
+
+# Evidencias fotográficas generadas durante las entregas
+/public/uploads/evidencias/evidencia_PED_*
+
+# Manifiestos locales de dependencias de Node.js solicitados fuera del repositorio
+/package.json
+/package-lock.json

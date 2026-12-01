@@ -310,9 +310,9 @@ class EmpleadoController // Mantiene juntas las acciones protegidas del rol admi
                     $estadoActualizado = false; // Prepara una respuesta controlada para la vista.
                 } // Finaliza el manejo de errores del cambio de estado.
                 // Guarda un aviso para mostrar el resultado después de redirigir.
-                $_SESSION['avisoDetalle'] = ['tipo' => $estadoActualizado ? 'success' : 'danger', 'mensaje' => $estadoActualizado ? ($estadoNuevo === 1 ? 'Cuenta habilitada.' : 'Cuenta inhabilitada.') : 'No fue posible cambiar el estado de la cuenta.']; // Separa este resultado del guardado general.
-                // Regresa a la ficha actualizada sin reenviar el formulario al recargar.
-                header('Location: index.php?c=empleado&a=ver&id=' . $idEmpleado, true, 303); // Aplica el patrón POST/Redirect/GET.
+                $_SESSION['avisoAdministrativo'] = ['tipo' => $estadoActualizado ? 'success' : 'danger', 'mensaje' => $estadoActualizado ? ($estadoNuevo === 1 ? 'Cuenta habilitada.' : 'Cuenta inhabilitada.') : 'No fue posible cambiar el estado de la cuenta.']; // Prepara el aviso que consume la lista administrativa.
+                // Regresa a la lista para mostrar inmediatamente el nuevo estado.
+                header('Location: index.php?c=empleado&a=lista', true, 303); // Aplica el patrón POST/Redirect/GET.
                 exit; // Detiene la solicitud tras completar la alternancia.
             } // Finaliza la acción independiente de estado.
             // Acepta únicamente el guardado de los demás campos administrativos.
@@ -351,7 +351,7 @@ class EmpleadoController // Mantiene juntas las acciones protegidas del rol admi
             } else { // Continúa con la actualización administrativa integral.
                 // Intenta guardar todos los cambios validados en una sola sentencia del modelo.
                 try { // Controla errores de PDO sin afectar el flujo de autenticación.
-                    $datosActualizados = $this->empleado->actualizarDatosAdministrativos($idEmpleado, $datosEdicion); // Incluye el estado en el mismo guardado de datos y rol.
+                    $datosActualizados = $this->empleado->actualizarDatosAdministrativos($idEmpleado, $datosEdicion); // Guarda únicamente los datos generales y el rol.
                 } catch (Throwable $excepcion) { // Mantiene los detalles técnicos fuera de la respuesta.
                     error_log('Falló la edición administrativa de datos de empleado.'); // Registra un mensaje genérico.
                     $datosActualizados = false; // Permite mostrar una alerta controlada.

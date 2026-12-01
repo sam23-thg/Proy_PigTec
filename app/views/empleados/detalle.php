@@ -177,29 +177,19 @@ $cuentaActiva = (int) ($empleadoDetalle['estado'] ?? 1) === 1; // Usa activo com
                     </div>
                 <!-- Cierra el formulario que guarda los datos generales de la cuenta. -->
                 </form>
-                <!-- Separa la acción inmediata del estado del guardado de datos generales. -->
+                <!-- Separa la información de estado del formulario de edición. -->
                 <hr class="my-4">
-                <!-- Presenta el estado de acceso y permite cambiarlo de forma independiente. -->
-                <section class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3" aria-labelledby="titulo-estado-cuenta">
-                    <!-- Agrupa la etiqueta y el valor de estado actualmente guardado. -->
+                <!-- Presenta el estado de acceso como información de solo lectura. -->
+                <section aria-labelledby="titulo-estado-cuenta">
+                    <!-- Agrupa la etiqueta y el valor del estado guardado. -->
                     <div>
-                        <!-- Identifica la sección de estado al pie del formulario. -->
+                        <!-- Identifica el estado vigente de la cuenta. -->
                         <h3 class="h6 fw-bold mb-2" id="titulo-estado-cuenta">Estado de la cuenta</h3>
-                        <!-- Muestra el estado persistido con texto y color. -->
+                        <!-- Muestra el estado persistido sin permitir cambiarlo desde la edición. -->
                         <span id="estado-cuenta-empleado" class="badge rounded-pill <?= $cuentaActiva ? 'text-bg-success' : 'text-bg-danger' ?>"><?= $cuentaActiva ? '🟢 Activo' : '🔴 Inactivo' ?></span>
-                    <!-- Cierra la información del estado actual. -->
+                    <!-- Cierra la información de solo lectura. -->
                     </div>
-                    <!-- Envía únicamente la acción de alternar estado, separada del formulario anterior. -->
-                    <form action="index.php?c=empleado&amp;a=ver" method="post" class="m-0">
-                        <!-- Identifica la cuenta cuyo estado se cambiará. -->
-                        <input type="hidden" name="id_empleado" value="<?= (int) $empleadoDetalle['id_empleado'] ?>">
-                        <!-- Protege la acción independiente con el token de administración de la sesión. -->
-                        <input type="hidden" name="token_administracion" value="<?= $escaparHtml((string) ($_SESSION['tokenAdministracionEmpleado'] ?? '')) ?>">
-                        <!-- Alterna entre habilitar e inhabilitar con una acción explícita. -->
-                        <button class="btn <?= $cuentaActiva ? 'btn-outline-danger' : 'btn-outline-success' ?>" type="submit" name="accion_empleado" value="cambiar_estado"><?= $cuentaActiva ? 'Inhabilitar cuenta' : 'Habilitar cuenta' ?></button>
-                    <!-- Cierra el formulario dedicado al cambio de estado. -->
-                    </form>
-                <!-- Cierra la sección de estado ubicada al final de la ficha. -->
+                <!-- Cierra la sección informativa de estado. -->
                 </section>
             </div>
         </section>
